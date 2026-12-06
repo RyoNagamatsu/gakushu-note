@@ -91,7 +91,7 @@ h1{font-size:1.7rem}
 canvas.ink.ro{touch-action:auto}
 canvas.ink{display:block;width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--sheet);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas.ink.ruled{background-image:repeating-linear-gradient(to bottom,transparent 0 63px,var(--line) 63px 64px)}
-.inktools{display:flex;gap:8px;justify-content:flex-end}
+.inktools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.inktools .btn.on{background:#ffe3ec;border-color:#f06292;color:#c2185b}canvas.ink.erasing{outline:3px dashed #f06292;outline-offset:-3px;cursor:cell}
 .ib{display:inline-flex;flex-direction:column;gap:2px;vertical-align:middle;margin:4px 6px;max-width:100%}
 .ib canvas.ink{border-color:var(--ink);border-width:0 0 2px;border-radius:6px 6px 0 0;background:var(--ai-bg)}
 .ib .btn{align-self:flex-end;min-height:32px;padding:0 10px;font-size:.8rem;border-width:1.5px}
@@ -780,7 +780,7 @@ document.addEventListener('touchmove',e=>{if(penDown&&e.cancelable)e.preventDefa
 function mkInk(host,key,lh,ro,ruled,free,onchg,row){
   const c=document.createElement('canvas');c.className='ink'+(ruled?' ruled':'')+(ro?' ro':'');c.style.aspectRatio='1000/'+lh;c.setAttribute('aria-label','手書きのわく');host.appendChild(c);
   const strokes=()=>((S.ink[key]||{}).s||[]);
-  let cur=null,drawer=null;
+  let cur=null,drawer=null,er=false,erPrev=null;const hist=[];
   function draw(){const w=c.clientWidth;if(!w)return;const dpr=window.devicePixelRatio||1;const W=Math.round(w*dpr),H=Math.round(w*lh/1000*dpr);
     if(c.width!==W||c.height!==H){c.width=W;c.height=H}
     const x=c.getContext('2d'),k=W/1000;x.clearRect(0,0,W,H);if(row){x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--line').trim()||'#cfd6e4';x.lineWidth=Math.max(1,dpr);for(let y=row;y<=lh;y+=row){const yy=Math.round(y*k)+0.5;x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke()}}x.lineCap='round';x.lineJoin='round';x.lineWidth=Math.max(1.6,2.4*dpr*(ro?0.8:1));
@@ -795,21 +795,33 @@ function mkInk(host,key,lh,ro,ruled,free,onchg,row){
       x.lineCap='round';x.lineJoin='round';x.lineWidth=Math.max(1.6,2.4*dpr);x.strokeStyle=col;
       x.beginPath();x.moveTo(cur[last-2]*k,cur[last-1]*k);for(let i=last;i<cur.length;i+=2)x.lineTo(cur[i]*k,cur[i+1]*k);x.stroke();last=cur.length};
     const can=()=>!(V(S.task).done&&!free);
-    const end=e=>{if(!cur||(e&&e.pointerId!==drawer))return;if(raf){cancelAnimationFrame(raf);raf=0}const r=S.ink[key]||(S.ink[key]={s:[],t:0});if(row&&!r.s.length)r.g=row;r.s.push(cur.join(','));cur=null;drawer=null;penDown=false;draw();
+    const end=e=>{if(!cur||(e&&e.pointerId!==drawer))return;if(raf){cancelAnimationFrame(raf);raf=0}const r=S.ink[key]||(S.ink[key]={s:[],t:0});if(row&&!r.s.length)r.g=row;r.s.push(cur.join(','));hist.push(0);cur=null;drawer=null;penDown=false;draw();
       setTimeout(()=>{touchInk(key);if(free)paintReview();if(onchg)onchg()},0)};
+    /* 消しゴム: さわった線を1本ずつ消す（漢字の画の数がくずれないように、線ごと消す） */
+    const near=(s,q)=>{const p=s.split(',').map(Number),R=22;if(p.length<4)return Math.hypot(p[0]-q[0],p[1]-q[1])<R;
+      for(let i=0;i+3<p.length;i+=2){const ax=p[i],ay=p[i+1],dx=p[i+2]-ax,dy=p[i+3]-ay,L=dx*dx+dy*dy;let t=L?((q[0]-ax)*dx+(q[1]-ay)*dy)/L:0;t=Math.max(0,Math.min(1,t));if(Math.hypot(ax+t*dx-q[0],ay+t*dy-q[1])<R)return true}return false};
+    const rub=e=>{const r=S.ink[key];if(!r||!r.s.length)return;const q=pt(e),n=r.s.length;const keep=r.s.filter(s=>!near(s,q));if(keep.length===n)return;
+      if(!erPrev)erPrev=r.s.slice();r.s=keep;draw()};
+    const erEnd=e=>{if(drawer===null||(e&&e.pointerId!==drawer))return;drawer=null;penDown=false;if(!erPrev)return;hist.push(erPrev);erPrev=null;
+      const r=S.ink[key];setTimeout(()=>{touchInk(key);if(free)paintReview();if(onchg)onchg(!(r&&r.s.length))},0)};
     c.addEventListener('pointerdown',e=>{if(!can())return;if(e.pointerType==='pen')penSeen=true;if(penSeen&&e.pointerType==='touch')return;
+      if(er){e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}drawer=e.pointerId;penDown=e.pointerType==='pen';rub(e);return}
       e.preventDefault();if(cur)end();try{c.setPointerCapture(e.pointerId)}catch(_){}drawer=e.pointerId;penDown=e.pointerType==='pen';
       col=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#1b2742';cur=pt(e);last=2;draw()});
-    c.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==drawer)return;e.preventDefault();
+    c.addEventListener('pointermove',e=>{if(er){if(e.pointerId===drawer){e.preventDefault();rub(e)}return}if(!cur||e.pointerId!==drawer)return;e.preventDefault();
       const evs=(e.getCoalescedEvents&&e.getCoalescedEvents().length)?e.getCoalescedEvents():[e];
       evs.forEach(ev=>{const p=pt(ev),n=cur.length;if(Math.abs(p[0]-cur[n-2])+Math.abs(p[1]-cur[n-1])>=2)cur.push(p[0],p[1])});if(!raf)raf=requestAnimationFrame(seg)});
-    c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+    const up=e=>{if(er)erEnd(e);else end(e)};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
     /* iPad: しずかな長おし・ダブルタップ・スクロールなどの動きに線を取られないようにする */
     const stopT=e=>{if(can()&&e.cancelable)e.preventDefault()};
     ['touchstart','touchmove','touchend'].forEach(n=>c.addEventListener(n,stopT,{passive:false}));
   }
   if(window.ResizeObserver)new ResizeObserver(draw).observe(c);requestAnimationFrame(draw);
-  const api={draw,undo(){const r=S.ink[key];if(r&&r.s.length){r.s.pop();touchInk(key);draw()}},clear(){const r=S.ink[key];if(r&&r.s.length){r.s=[];touchInk(key);draw();if(free)paintReview();if(onchg)onchg(true)}}};
+  const api={draw,undo(){const r=S.ink[key];if(!r)return;const h=hist.pop();
+      if(h&&h!==0){r.s=h;touchInk(key);draw();if(free)paintReview();if(onchg)onchg(!r.s.length);return}/* 消しゴムで消した線をもどす */
+      if(r.s.length){r.s.pop();touchInk(key);draw()}},
+    clear(){const r=S.ink[key];if(r&&r.s.length){hist.length=0;r.s=[];touchInk(key);draw();if(free)paintReview();if(onchg)onchg(true)}},
+    eraser(on){er=on===undefined?!er:!!on;c.classList.toggle('erasing',er);return er}};
   inks.push(api);return api}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>inks.forEach(i=>i.draw()))}catch(e){}
 
@@ -1168,7 +1180,8 @@ function renderTask(){
   </div>`;
   app.querySelectorAll('[data-ink]').forEach(box=>{const key=ikey(t.id,box.dataset.ink),free=!!box.closest('.retry')||(!!box.dataset.free&&!!t.hw),bro=free?pv:ro,kch=box.dataset.kch;const api=mkInk(sqHost(box),key,+box.dataset.h,bro,!!box.dataset.ruled,free,kch&&!bro?(cleared=>judgeBox(t.id,box.dataset.ink,kch,cleared)):null,+box.dataset.row||0);if(kch)judgeBox(t.id,box.dataset.ink,kch,false,true);
     if(!bro){const tools=document.createElement('div');tools.className='inktools';if(box.dataset.mini){const x=document.createElement('button');x.className='btn ghost';x.textContent='けす';x.onclick=()=>api.clear();box.appendChild(x);return}
-      tools.innerHTML='<button class="btn ghost sm" data-u>1つもどす</button><button class="btn ghost sm" data-x>ぜんぶけす</button>';box.appendChild(tools);
+      tools.innerHTML='<button class="btn ghost sm" data-e aria-pressed="false">けしゴム</button><button class="btn ghost sm" data-u>1つもどす</button><button class="btn ghost sm" data-x>ぜんぶけす</button>';box.appendChild(tools);
+      const eb=tools.querySelector('[data-e]');eb.onclick=()=>{const on=api.eraser();eb.classList.toggle('on',on);eb.setAttribute('aria-pressed',on);eb.textContent=on?'けしゴム中（おすと えんぴつ）':'けしゴム'};
       tools.querySelector('[data-u]').onclick=()=>api.undo();const x=tools.querySelector('[data-x]');let armed=0;
       x.onclick=()=>{if(armed){api.clear();armed=0;x.textContent='ぜんぶけす';x.classList.remove('red')}else{armed=1;x.textContent='ほんとうにけす';x.classList.add('red');setTimeout(()=>{armed=0;x.textContent='ぜんぶけす';x.classList.remove('red')},3000)}}}});
   mountModels();app.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const m=b.closest('.kjh').querySelector('.kjm');play(m)});
@@ -1323,7 +1336,7 @@ function pts(g,key,max,label){let h=label?`<span class="sub">${esc(label)}</span
 
 window.addEventListener('pagehide',()=>{if(S.running)stopClock();saveLocal();flushAll()});
 render();openToday();
-const BUILD='20261205011524';
+const BUILD='20261206020822';
 async function checkUpdate(){if(S.running)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     let tried='';try{tried=sessionStorage.getItem('gk1.upd')||''}catch(e){}
     if(v&&v!==BUILD&&tried!==v){try{sessionStorage.setItem('gk1.upd',v)}catch(e){}try{await fetch(location.href.split('#')[0],{cache:'reload'})}catch(e){}location.reload()}}catch(e){}}
