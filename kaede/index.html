@@ -201,6 +201,11 @@ button.pyon-pic{border:0;cursor:pointer;font:inherit}.pyon-pic.hop .rb{animation
 .retry .inkbox canvas.ink{background:var(--sheet);border:2px solid var(--ai)}.retry>.inkbox>.btn{align-self:flex-end;min-height:32px;padding:0 10px;font-size:.8rem}
 .note{color:var(--ink);font-family:var(--f-q);font-size:1.05rem;line-height:1.8;background:var(--ai-bg);border-radius:14px;padding:8px 14px}
 .rb{display:block;height:auto;flex:none;max-width:100%}
+.rb-x{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.pyon-l{display:flex;flex-direction:column;align-items:center;gap:10px;flex:0 0 190px;max-width:100%}.pyon-l .pyon-pic{flex:none;width:190px}
+.dlg.dress{max-height:92vh;overflow:auto}.dr-pv{display:flex;justify-content:center;background:var(--ai-bg);border-radius:20px;padding:12px}
+.dr-tabs{display:flex;flex-wrap:wrap;gap:6px}.dr-tab{border:1.5px solid var(--line);background:var(--sheet);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;color:inherit}.dr-tab.on{background:var(--ai);color:#fff;border-color:var(--ai)}
+button.zi{font:inherit;cursor:pointer;color:inherit}.zi.on{border-color:var(--ai);box-shadow:0 0 0 2px var(--ai)}
 .rb-w *{fill:var(--rb);stroke:var(--rb-line);stroke-width:2.5}
 .rb-p *{fill:var(--rb-pink)}.rb-e *{fill:var(--rb-eye)}.rb-h{fill:var(--rb)}
 .rb-m{fill:none;stroke:var(--rb-eye);stroke-width:2.2;stroke-linecap:round}
@@ -578,22 +583,61 @@ function carrots(){let n=TASKS.filter(t=>isFinId(t.id)).length;WEEKS.forEach(w=>
 function stageOf(n){let s=0;STAGES.forEach((x,i)=>{if(n>=x[0])s=i});return s}
 const CPATH='<path class="lf" d="M12 11C10 6 7 4 5 4M12 11C12 6 12 3 12 1M12 11C14 6 17 4 19 4"/><path class="bd" d="M12 33C7 25 5 17 6 13a6 4.5 0 0 1 12 0C19 17 17 25 12 33z"/>';
 const CARROT='<svg viewBox="0 0 24 34" class="crt" aria-hidden="true">'+CPATH+'</svg>';
-function rabbit(st,eat,br){br=br||'t';const B=x=>st>=2&&br===x;return `<svg viewBox="0 0 200 224" class="rb" style="width:${[70,90,108,124,140][st]}px" role="img" aria-label="しろい うさぎの ぴょんぴょん">
-${B('c')&&st>=3?'<path class="rb-cape" d="M66 148Q26 196 40 216L160 216Q174 196 134 148z"/>':''}${B('c')&&st>=4?'<g class="rb-w"><ellipse cx="40" cy="150" rx="26" ry="12" transform="rotate(-35 40 150)"/><ellipse cx="160" cy="150" rx="26" ry="12" transform="rotate(35 160 150)"/></g>':''}
+function rabbit(st,eat,br,dz,px){br=br||'t';dz=dz||{};const B=x=>st>=2&&br===x,H=x=>B(x)&&!dz.head,O=dz.body&&OUTFIT[dz.body];return `<svg viewBox="0 0 200 224" class="rb" style="width:${px||[70,90,108,124,140][st]}px" role="img" aria-label="しろい うさぎの ぴょんぴょん">
+${dz.sky?dEmo(dz.sky,'sky'):''}${B('c')&&st>=3?'<path class="rb-cape" d="M66 148Q26 196 40 216L160 216Q174 196 134 148z"/>':''}${B('c')&&st>=4?'<g class="rb-w"><ellipse cx="40" cy="150" rx="26" ry="12" transform="rotate(-35 40 150)"/><ellipse cx="160" cy="150" rx="26" ry="12" transform="rotate(35 160 150)"/></g>':''}
 <g class="rb-w"><ellipse cx="146" cy="188" rx="12" ry="11"/>
 <ellipse cx="78" cy="52" rx="16" ry="46" transform="rotate(-9 78 52)"/><ellipse cx="122" cy="52" rx="16" ry="46" transform="rotate(9 122 52)"/>
-<ellipse cx="100" cy="172" rx="44" ry="38"/><ellipse cx="74" cy="208" rx="19" ry="9"/><ellipse cx="126" cy="208" rx="19" ry="9"/>
+<ellipse cx="100" cy="172" rx="44" ry="38"/></g>
+${O?O[0]:''}<g class="rb-w"><ellipse cx="74" cy="208" rx="19" ry="9"/><ellipse cx="126" cy="208" rx="19" ry="9"/>
 <ellipse cx="100" cy="112" rx="54" ry="45"/>
-<ellipse cx="80" cy="166" rx="9" ry="13" transform="rotate(20 80 166)"/><ellipse cx="120" cy="166" rx="9" ry="13" transform="rotate(-20 120 166)"/></g>
+</g><g class="rb-w"${O&&O[1]?' style="--rb:'+O[1]+'"':''}><ellipse cx="80" cy="166" rx="9" ry="13" transform="rotate(20 80 166)"/><ellipse cx="120" cy="166" rx="9" ry="13" transform="rotate(-20 120 166)"/></g>
 <g class="rb-p"><ellipse cx="78" cy="54" rx="7" ry="32" transform="rotate(-9 78 54)"/><ellipse cx="122" cy="54" rx="7" ry="32" transform="rotate(9 122 54)"/><ellipse cx="66" cy="124" rx="10" ry="6" opacity=".55"/><ellipse cx="134" cy="124" rx="10" ry="6" opacity=".55"/><ellipse cx="100" cy="121" rx="5" ry="3.5"/></g>
 <g class="rb-e"><circle cx="81" cy="107" r="5.5"/><circle cx="119" cy="107" r="5.5"/></g><circle cx="83" cy="105" r="1.8" class="rb-h"/><circle cx="121" cy="105" r="1.8" class="rb-h"/>
 <path class="rb-m" d="M100 125q-6 8-13 2M100 125q6 8 13 2"/>
-${B('k')?'<g class="rb-g"><circle cx="81" cy="107" r="13"/><circle cx="119" cy="107" r="13"/><path d="M94 107h12"/></g>':''}${B('k')&&st>=3?'<path class="rb-hat" d="M80 76L100 26 120 76z"/><ellipse class="rb-hat" cx="100" cy="76" rx="30" ry="6"/><circle class="rb-star" cx="100" cy="56" r="5"/>':''}${B('k')&&st>=4?'<circle class="rb-star" cx="30" cy="70" r="6"/><circle class="rb-star" cx="172" cy="60" r="5"/><circle class="rb-star" cx="166" cy="120" r="4"/>':''}
-${B('c')?'<path class="rb-band" d="M49 93Q100 74 151 93L152 103Q100 84 48 103z"/>':''}${B('c')&&st>=4?'<path class="rb-c" d="M82 74l-4-23 12 10 10-16 10 16 12-10-4 23z"/>':''}
-${B('t')?'<g class="rb-r"><path d="M136 80l-17-10v20zM136 80l17-10v20z"/><circle cx="136" cy="80" r="5.5"/></g>':''}
-${B('t')&&st>=3?'<g class="rb-f"><circle cx="62" cy="74" r="5"/><circle cx="70" cy="80" r="5"/><circle cx="67" cy="89" r="5"/><circle cx="57" cy="89" r="5"/><circle cx="54" cy="80" r="5"/><circle class="ct" cx="62" cy="82" r="4.5"/></g>':''}
-${B('t')&&st>=4?'<path class="rb-c" d="M82 74l-4-23 12 10 10-16 10 16 12-10-4 23z"/>':''}
-${eat?'<g transform="translate(84 126) scale(1.35)"><g class="rb-crt">'+CPATH+'</g></g>':''}</svg>`}
+${B('k')?'<g class="rb-g"><circle cx="81" cy="107" r="13"/><circle cx="119" cy="107" r="13"/><path d="M94 107h12"/></g>':''}${H('k')&&st>=3?'<path class="rb-hat" d="M80 76L100 26 120 76z"/><ellipse class="rb-hat" cx="100" cy="76" rx="30" ry="6"/><circle class="rb-star" cx="100" cy="56" r="5"/>':''}${B('k')&&st>=4?'<circle class="rb-star" cx="30" cy="70" r="6"/><circle class="rb-star" cx="172" cy="60" r="5"/><circle class="rb-star" cx="166" cy="120" r="4"/>':''}
+${H('c')?'<path class="rb-band" d="M49 93Q100 74 151 93L152 103Q100 84 48 103z"/>':''}${H('c')&&st>=4?'<path class="rb-c" d="M82 74l-4-23 12 10 10-16 10 16 12-10-4 23z"/>':''}
+${H('t')?'<g class="rb-r"><path d="M136 80l-17-10v20zM136 80l17-10v20z"/><circle cx="136" cy="80" r="5.5"/></g>':''}
+${H('t')&&st>=3?'<g class="rb-f"><circle cx="62" cy="74" r="5"/><circle cx="70" cy="80" r="5"/><circle cx="67" cy="89" r="5"/><circle cx="57" cy="89" r="5"/><circle cx="54" cy="80" r="5"/><circle class="ct" cx="62" cy="82" r="4.5"/></g>':''}
+${H('t')&&st>=4?'<path class="rb-c" d="M82 74l-4-23 12 10 10-16 10 16 12-10-4 23z"/>':''}
+${['neck','head','hand','pal'].map(k=>dz[k]?dEmo(dz[k],k):'').join('')}${eat?'<g transform="translate(84 126) scale(1.35)"><g class="rb-crt">'+CPATH+'</g></g>':''}</svg>`}
+
+/* ---------- きせかえ (dress-up): treasures she opened + outfits unlocked by level. Saved in data/dress.json (vals.w = slot → item id) ---------- */
+const DRESS='dress';
+const SLOTS=[['body','ふく'],['head','あたま'],['neck','くび'],['hand','て'],['pal','となり'],['sky','そら']];
+// [id, slot, level, name, icon]: unlocked when her level reaches it
+const DRESS_LV=[['op','body',2,'ピンクの ワンピース','👗'],['👒','head',3,'むぎわら ぼうし','👒'],['ap','body',4,'きいろい エプロン','🍳'],['sl','body',6,'セーラーふく','⚓'],['pj','body',8,'みずいろの パジャマ','💤'],['yk','body',10,'むらさきの ゆかた','🎐'],['🌸','head',12,'さくらの かみかざり','🌸'],['dr','body',14,'おひめさまの ドレス','👸']];
+// treasures that are not held in the hand
+const TSLOT={'🌼':'head','🎀':'head','🦋':'head','👑':'head','🧣':'neck','🔔':'neck','💎':'neck','🧸':'pal','🐥':'pal','🐿️':'pal','🦔':'pal','🐢':'pal','🐞':'pal','🦉':'pal','🍄':'pal','🦄':'pal','🏰':'sky','🎠':'sky','🌈':'sky','⭐':'sky','🌙':'sky','🎵':'sky'};
+const SIDE={'🌼':1,'🎀':1,'🦋':1,'🌸':1};
+// [svg drawn over the body, sleeve colour]
+const L_='stroke="var(--rb-line)" stroke-width="2.5"';
+const OUTFIT={
+ op:[`<path d="M66 150Q100 138 134 150L146 204Q100 216 54 204Z" fill="#ff8fbf" ${L_}/><g fill="#fff"><circle cx="84" cy="184" r="4"/><circle cx="104" cy="194" r="4"/><circle cx="118" cy="176" r="4"/><circle cx="92" cy="162" r="3.5"/><circle cx="128" cy="196" r="3.5"/><circle cx="70" cy="196" r="3.5"/></g>`,'#ff8fbf'],
+ ap:[`<path d="M84 152L78 138M116 152L122 138" stroke="#f4a000" stroke-width="5" stroke-linecap="round"/><path d="M78 150H122L130 202Q100 210 70 202Z" fill="#ffe27a" stroke="#f4a000" stroke-width="2.5"/><rect x="88" y="176" width="24" height="16" rx="4" fill="#fff" stroke="#f4a000" stroke-width="2"/>`,''],
+ sl:[`<path d="M58 184Q100 194 142 184L146 206Q100 216 54 206Z" fill="#2d4a8a" ${L_}/><path d="M68 144L100 178L132 144L122 140L100 162L78 140Z" fill="#2d4a8a"/><path d="M100 168l-9 6 9 14 9-14z" fill="#e0344a"/>`,''],
+ pj:[`<ellipse cx="100" cy="172" rx="44" ry="38" fill="#a8d8ff" ${L_}/><g fill="#fff3a6"><circle cx="80" cy="180" r="4"/><circle cx="102" cy="192" r="4"/><circle cx="120" cy="178" r="4"/><circle cx="92" cy="160" r="3.5"/><circle cx="114" cy="200" r="3.5"/><circle cx="72" cy="198" r="3.5"/></g>`,'#a8d8ff'],
+ yk:[`<ellipse cx="100" cy="172" rx="44" ry="38" fill="#b48ad8" ${L_}/><path d="M86 140L100 164L114 140" fill="none" stroke="#fff" stroke-width="4"/><g fill="#fff"><circle cx="76" cy="196" r="5"/><circle cx="124" cy="196" r="5"/><circle cx="100" cy="200" r="4"/></g><path d="M57 166Q100 176 143 166L144 182Q100 192 56 182Z" fill="#ffd34d" ${L_}/>`,'#b48ad8'],
+ dr:[`<path d="M74 146Q100 136 126 146L168 210Q100 224 32 210Z" fill="#d7b8ff" ${L_}/><path d="M48 196Q100 212 152 196" fill="none" stroke="var(--gold)" stroke-width="4"/><g fill="var(--gold)"><circle cx="100" cy="166" r="4.5"/><circle cx="84" cy="184" r="3"/><circle cx="116" cy="184" r="3"/></g>`,'#d7b8ff']};
+const EPOS={head:[100,64,40],side:[138,80,28],neck:[100,160,30],hand:[142,182,30],pal:[28,170,36],sky:[168,34,34]};
+function dEmo(e,slot){const p=EPOS[slot==='head'&&SIDE[e]?'side':slot]||EPOS.hand;return `<text class="rb-x" x="${p[0]}" y="${p[1]}" font-size="${slot==='neck'&&e!=='🧣'?22:p[2]}" text-anchor="middle" dominant-baseline="central">${e}</text>`}
+function dressAll(){return DRESS_LV.map(d=>({id:d[0],slot:d[1],lv:d[2],name:d[3],ic:d[4]})).concat(ITEMS_C.concat(ITEMS_R).map(x=>({id:x[0],slot:TSLOT[x[0]]||'hand',name:x[1],ic:x[0]})))}
+function dressOwned(R){const o={};R.got.forEach(x=>{if(x.open)o[x.it[0]]=1});DRESS_LV.forEach(d=>{if(R.lv>=d[2])o[d[0]]=1});return o}
+function worn(R){const w=(S.vals[DRESS]||{}).w||{},o=dressOwned(R),r={};SLOTS.forEach(([k])=>{if(w[k]&&o[w[k]])r[k]=w[k]});return r}
+function dressDialog(R){const all=dressAll(),own=dressOwned(R);let cur=Object.assign({},worn(R)),tab='body';
+  const newLv=DRESS_LV.filter(d=>R.lv>=d[2]).length,nx=DRESS_LV.find(d=>R.lv<d[2]);
+  return new Promise(res=>{
+  const draw=()=>{const list=all.filter(x=>x.slot===tab);
+    modal.innerHTML=`<div class="ov"><div class="dlg dress" role="dialog" aria-modal="true"><b>ぴょんぴょんの きせかえ　Dress up</b>
+     <div class="dr-pv">${rabbit(R.st,false,R.form.slice(1),cur,170)}</div>
+     <div class="dr-tabs">${SLOTS.map(([k,n])=>`<button class="dr-tab${k===tab?' on':''}" data-tab="${k}">${n}${cur[k]?' ●':''}</button>`).join('')}</div>
+     <div class="zk dr-list"><button class="zi dr-it${!cur[tab]?' on':''}" data-it=""><b>✖️</b>なし</button>${list.map(x=>own[x.id]?`<button class="zi dr-it${cur[tab]===x.id?' on':''}" data-it="${x.id}"><b>${x.ic}</b>${esc(x.name)}</button>`:`<span class="zi no"><b>？</b>${x.lv?'Lv.'+x.lv+'で もらえる':'たからばこ'}</span>`).join('')}</div>
+     <p class="sub">${nx?`レベルが あがると、あたらしい ふくや ぼうしが もらえるよ（つぎは Lv.${nx[2]}）。たからばこで 出た ものも つけられるよ。`:'ぜんぶの ふくが そろったよ！'}</p>
+     <div class="row end"><button class="btn ghost" id="mno">やめる</button><button class="btn" id="myes">これに する</button></div></div></div>`;
+    modal.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw()});
+    modal.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const id=b.dataset.it;if(id)cur[tab]=id;else delete cur[tab];draw()});
+    modal.querySelector('#mno').onclick=()=>{modal.innerHTML='';res(false)};
+    modal.querySelector('#myes').onclick=()=>{V(DRESS).w=cur;touchVals(DRESS);modal.innerHTML='';res(true)}};
+  draw()})}
 
 /* ---------- point wallet (points → baht; she records what she spent) ---------- */
 const WALLET='wallet';
@@ -773,7 +817,7 @@ function renderHome(){
   app.innerHTML=`<div class="wrap">
    <div><h1>がくしゅうノート</h1><p class="sub">やる ものを えらんで、おしましょう。（Tap one to start.）こたえあわせまで おわると、ぴょんぴょんが にんじんを 1本 たべられます。</p></div>
    <section class="pyon${fed?' fed':''}">
-    <button class="pyon-pic" id="pet" aria-label="ぴょんぴょんを なでる">${rabbit(st,!!fed,R.form.slice(1))}</button>
+    <div class="pyon-l"><button class="pyon-pic" id="pet" aria-label="ぴょんぴょんを なでる">${rabbit(st,!!fed,R.form.slice(1),worn(R))}</button><button class="btn sm" id="dress">👗 きせかえ</button></div>
     <div class="pyon-tx">
      <p class="pyon-say" id="say">${fed?(fed.grew?'すがたが かわったよ！ 「'+esc(FORMS[R.form])+'」に なった！':fed.lv?'レベルが あがって Lv.'+fed.lv+'に なったよ！':'もぐもぐ… にんじん、おいしい！ ありがとう。'):esc(moodLine(R))}</p>
      <p class="pyon-name">ぴょんぴょん<span class="st go">${esc(FORMS[R.form])}</span><span class="lv">Lv.${R.lv}</span></p>
@@ -804,6 +848,7 @@ function renderHome(){
   app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go('task',b.dataset.open));
   const ob=app.querySelector('#openBox');if(ob)ob.onclick=openBoxes;
   const pet=app.querySelector('#pet');if(pet)pet.onclick=()=>{const sy=app.querySelector('#say');if(sy)sy.textContent=SAY[Math.floor(Math.random()*SAY.length)];pet.classList.remove('hop');void pet.offsetWidth;pet.classList.add('hop')};
+  const dz=app.querySelector('#dress');if(dz)dz.onclick=async()=>{if(await dressDialog(rpg()))render()};
   const sp=app.querySelector('#spend');if(sp)sp.onclick=async()=>{if(await spendDialog())render()};
   app.querySelector('#toParent').onclick=parentGate}
 
@@ -1020,7 +1065,7 @@ function pts(g,key,max,label){let h=label?`<span class="sub">${esc(label)}</span
 
 window.addEventListener('pagehide',()=>{if(S.running)stopClock();saveLocal();flushAll()});
 render();openToday();
-const BUILD='20261206002310';
+const BUILD='20261206021237';
 async function checkUpdate(){if(S.running)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     let tried='';try{tried=sessionStorage.getItem('gk2.upd')||''}catch(e){}
     if(v&&v!==BUILD&&tried!==v){try{sessionStorage.setItem('gk2.upd',v)}catch(e){}try{await fetch(location.href.split('#')[0],{cache:'reload'})}catch(e){}location.reload()}}catch(e){}}
