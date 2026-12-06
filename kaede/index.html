@@ -373,9 +373,14 @@ function touchInk(key){const r=S.ink[key];r.t=Date.now();LS.set('gk2.ink.'+key,r
 function status(){const el=document.getElementById('save');if(!el)return;
   el.className='save'+(token&&saveErr&&navigator.onLine!==false?' bad':'');
   el.textContent=!token?'このiPadに保存ずみ':(navigator.onLine===false)?'オフライン（iPadに保存ずみ）':saveErr?'送信できていません':(syncing||Object.keys(dirty).length)?'保存中…':'保存ずみ'}
-async function loadWeeks(){try{const r=await fetch('weeks/index.json',{cache:'no-store'});if(!r.ok)return false;const ids=(await r.json()).slice(-8);
-    const list=(await Promise.all(ids.map(id=>fetch('weeks/'+id+'.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null)))).filter(Boolean);
-    if(list.length&&JSON.stringify(list)!==JSON.stringify(LS.get('gk2.weeks')||[])){LS.set('gk2.weeks',list);if(!S.running){setWeeks(list);return true}}}catch(e){}
+// All weeks are loaded so points, carrots and level count every week (2026-12-06: only the last 8 were loaded and the totals fell).
+// Only the newest 8 are kept in localStorage (size); older ones come from the network or the Service Worker cache.
+let weeksSig='';
+async function loadWeeks(){try{const r=await fetch('weeks/index.json',{cache:'no-store'});if(!r.ok)return false;const ids=await r.json();
+    const got=await Promise.all(ids.map(id=>fetch('weeks/'+id+'.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null)));
+    const recent=got.slice(-8).filter(Boolean),list=got.filter(Boolean);if(!recent.length)return false;
+    if(JSON.stringify(recent)!==JSON.stringify(LS.get('gk2.weeks')||[]))LS.set('gk2.weeks',recent);
+    const sig=JSON.stringify(list);if(sig!==weeksSig&&!S.running){weeksSig=sig;setWeeks(list);return true}}catch(e){}
   return false}
 async function pull(){let ch=await loadWeeks();if(!token)return ch;
   try{for(const dir of ['data','grades']){const r=await fetch(GH+dir,{headers:hdr(),cache:'no-store'});if(r.status===404)continue;if(!r.ok){saveErr=true;continue}
@@ -752,7 +757,7 @@ function advHTML(R,nxt){const w=(nxt&&WEEKS.find(x=>x.id===nxt.week))||WEEKS[0];
    <div class="path" role="img" aria-label="${pos} / ${ids.length}">${ids.map((id,i)=>`<span class="pn${i<pos?' ok':''}${i===pos?' here':''}${i===ids.length-1?' door':''}">${i===pos?'🐰':i<pos?'✓':i===ids.length-1?'🚪':''}</span>`).join('<i></i>')}${pos>=ids.length?'<i></i><span class="pn here">🐰</span>':''}</div>
    <p class="sub">しゅくだいを 1つ おわると 1つ すすみます。さいごの とびらは テスト。おわるたびに たからばこが 1つ もらえます。</p>
    ${boxes?`<div class="row"><button class="btn" id="openBox">🎁 たからばこを あける（${boxes}こ）　Open</button></div>`:'<p class="sub">つぎの たからばこまで、しゅくだい あと 1つ。なにが 出るかは おたのしみ。</p>'}
-   <details class="zukan"><summary>ずかん（たからもの ${found.length} / ${all.length}、すがた ${R.forms.length} / ${Object.keys(FORMS).length}）</summary>
+   <details class="zukan"><summary>ずかん（たからもの ${Object.keys(have).length} / ${all.length}、すがた ${R.forms.length} / ${Object.keys(FORMS).length}）</summary>
     <p class="sub">すがた</p><div class="zk">${Object.keys(FORMS).map(k=>R.forms.indexOf(k)>=0?`<span class="zf">${esc(FORMS[k])}</span>`:'<span class="zf no">？？？</span>').join('')}</div>
     <p class="sub">たからもの</p><div class="zk">${all.map(x=>have[x[0]]?`<span class="zi"><b>${x[0]}</b>${esc(x[1])}</span>`:'<span class="zi no"><b>？</b></span>').join('')}</div></details></section>`}
 async function openBoxes(){for(;;){const R=rpg(),x=R.got.find(y=>!y.open);if(!x)break;V(x.t.id).box=Date.now();touchVals(x.t.id);const more=R.got.filter(y=>!y.open).length-1;
@@ -760,7 +765,7 @@ async function openBoxes(){for(;;){const R=rpg(),x=R.got.find(y=>!y.open);if(!x)
   if(!again||more<=0)break}render()}
 function moodLine(R){if(!R.n)return 'はじめまして！ いっしょに ぼうけんしよう。';const h=(Date.now()-R.last)/3600000;return h<20?'きょうも いっしょに がんばったね！':h<48?'そろそろ にんじん たべたいな。':'おなかが すいたよ… いっしょに やろう？'}
 function renderHome(){
-  const today=ymd(Date.now()),nxt=nextTask(today);let groups=[...new Set(TASKS.slice(BASE).concat(TASKS.slice(0,BASE)).map(t=>t.group))];
+  const today=ymd(Date.now()),nxt=nextTask(today);const shown=new Set(WEEKS.slice(0,8).map(w=>w.label));let groups=[...new Set(TASKS.slice(BASE).concat(TASKS.slice(0,BASE)).map(t=>t.group))].filter(g=>shown.has(g)||!WEEKS.some(w=>w.label===g));
   const isDone=t=>isFinId(t.id),n=carrots(),st=stageOf(n),nx=STAGES[st+1],fed=S.fed,R=rpg();
   const cur=nxt?nxt.group:(groups.find(g=>TASKS.some(t=>t.group===g&&!isDone(t)))||groups[0]),ct=TASKS.filter(t=>t.group===cur);
   groups=[cur].concat(groups.filter(g=>g!==cur));
@@ -1015,7 +1020,7 @@ function pts(g,key,max,label){let h=label?`<span class="sub">${esc(label)}</span
 
 window.addEventListener('pagehide',()=>{if(S.running)stopClock();saveLocal();flushAll()});
 render();openToday();
-const BUILD='20261204114305';
+const BUILD='20261206002310';
 async function checkUpdate(){if(S.running)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     let tried='';try{tried=sessionStorage.getItem('gk2.upd')||''}catch(e){}
     if(v&&v!==BUILD&&tried!==v){try{sessionStorage.setItem('gk2.upd',v)}catch(e){}try{await fetch(location.href.split('#')[0],{cache:'reload'})}catch(e){}location.reload()}}catch(e){}}
