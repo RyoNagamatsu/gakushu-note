@@ -327,7 +327,7 @@ function nextTask(today){for(let i=WEEKS.length-1;i>=0;i--){const w=WEEKS[i];for
 
 /* ---------- state ---------- */
 const S={vals:{},grades:{},ink:{},screen:'home',task:null,ptab:TASKS[0].id,running:false,parentOK:false};
-const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 (function loadLocal(){
   setWeeks(LS.get('gk2.weeks'));
   const d=LS.get('gk2');if(d){S.vals=d.vals||{};S.grades=d.grades||{}}
@@ -337,12 +337,20 @@ const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
 const V=t=>S.vals[t]||(S.vals[t]={v:{},el:0,started:false,done:false,t:0});
 const G=t=>S.grades[t]||(S.grades[t]={m:{},o:{},read:{},t:0});
 const ikey=(t,id)=>t+'__'+id;
-const saveLocal=()=>LS.set('gk2',{vals:S.vals,grades:S.grades});
+// 2026-12-26: Safari keeps only about 5MB per site (shared with the brother's app). All handwriting no longer fit, and once it was full the answers (gk2) silently stopped being saved, so after a reload the home went back to an old week (6w).
+// Now the answers are saved first, only the newest 2 weeks' handwriting (and anything not sent yet) stays on the device, and older handwriting is read from gakushu-data when that task is opened (ensureInk).
+const saveLocal=()=>{const d={vals:S.vals,grades:S.grades};if(LS.set('gk2',d))return true;pruneInk();if(LS.set('gk2',d))return true;pruneInk(true);return LS.set('gk2',d)};
+function hotTid(tid){if(dirty['data/'+tid+'.json'])return true;const m=/^w(\d{4}-\d{2}-\d{2})-/.exec(tid);if(!m)return true;const i=WEEKS.findIndex(w=>w.id===m[1]);return i>=0&&i<2}
+function pruneInk(all){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('gk2.ink.')){const tid=k.slice(8).split('__')[0];if(!dirty['data/'+tid+'.json']&&(all||!hotTid(tid)))out.push(k)}}}catch(e){}out.forEach(k=>LS.del(k))}
+function keepInk(k){if(!hotTid(k.split('__')[0])){LS.del('gk2.ink.'+k);return}if(!LS.set('gk2.ink.'+k,S.ink[k])){pruneInk();LS.set('gk2.ink.'+k,S.ink[k])}}
+const inkAsked={};
+function ensureInk(tid){if(!token||!tid||inkAsked[tid]||!/^w\d/.test(tid))return;const pre=tid+'__';for(const k in S.ink)if(k.startsWith(pre))return;inkAsked[tid]=1;
+  getRemote('data/'+tid+'.json').then(x=>{if(mergeRemote('data/'+tid+'.json',x,true)&&!S.running)render()}).catch(()=>{delete inkAsked[tid]})}
 
 /* ---------- sync (private GitHub repository) ---------- */
 const REPO='https://api.github.com/repos/RyoNagamatsu/gakushu-data',GH=REPO+'/contents/kaede/';
 let token=LS.get('gk2.token')||LS.get('gk1.token')||'',saveErr=false,syncing=false,syncTm=null,hashDone=false;
-const dirty=LS.get('gk2.dirty')||{},shas=LS.get('gk2.shas')||{};
+const dirty=LS.get('gk2.dirty')||{},shas=LS.get('gk2.shas2')||{};LS.del('gk2.shas');
 const hdr=x=>Object.assign({Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},x||{});
 const b64=s=>{const u=new TextEncoder().encode(s);let o='';for(let i=0;i<u.length;i+=0x8000)o+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(o)};
 function mark(path,now){dirty[path]=1;LS.set('gk2.dirty',dirty);clearTimeout(syncTm);syncTm=setTimeout(sync,now?200:6000);status()}
@@ -352,10 +360,10 @@ function bodyFor(path){const p=path.split('/'),tid=p[1].replace(/\.json$/,'');
   Object.keys(S.ink).forEach(k=>{if(k.startsWith(tid+'__')){ink[k]=S.ink[k];t=Math.max(t,S.ink[k].t||0)}});return {t,vals:v,ink}}
 // Merge one remote file into local state. Nothing is ever dropped: ink is merged box by box, and a finished task is not replaced by an unfinished copy unless a parent reopened it.
 function newerVals(a,b){if(!b)return false;if(!a)return true;if(!!a.done!==!!b.done){const d=a.done?a:b,u=a.done?b:a;return ((u.unlockedAt||0)>(d.doneAt||0))?u===b:d===b}return (b.t||0)>(a.t||0)}
-function mergeRemote(path,x){const p=path.split('/'),tid=p[1].replace(/\.json$/,'');let ch=false;if(!x)return ch;
+function mergeRemote(path,x,withInk){const p=path.split('/'),tid=p[1].replace(/\.json$/,'');let ch=false;if(!x)return ch;
   if(p[0]==='grades'){if((x.t||0)>((S.grades[tid]||{}).t||0)){x.m=x.m||{};x.o=x.o||{};x.read=x.read||{};S.grades[tid]=x;ch=true}return ch}
   if(x.vals&&newerVals(S.vals[tid],x.vals)){x.vals.v=x.vals.v||{};S.vals[tid]=x.vals;ch=true}
-  Object.keys(x.ink||{}).forEach(k=>{const i=x.ink[k];if(i&&Array.isArray(i.s)&&(i.t||0)>((S.ink[k]||{}).t||0)){S.ink[k]={s:i.s,t:i.t};LS.set('gk2.ink.'+k,S.ink[k]);ch=true}});
+  if(withInk!==false)Object.keys(x.ink||{}).forEach(k=>{const i=x.ink[k];if(i&&Array.isArray(i.s)&&(i.t||0)>((S.ink[k]||{}).t||0)){S.ink[k]={s:i.s,t:i.t};keepInk(k);ch=true}});
   if(ch)saveLocal();return ch}
 async function getRemote(path){const g=await fetch(GH+path+'?t='+Date.now(),{headers:hdr(),cache:'no-store'});if(g.status===404)return null;if(!g.ok)throw new Error('get '+g.status);const j=await g.json();shas[path]=j.sha;
   let txt=j.content?new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))):null;
@@ -366,7 +374,7 @@ async function put(path){try{mergeRemote(path,await getRemote(path))}catch(e){re
   const send=()=>fetch(GH+path,{method:'PUT',headers:hdr(),body:JSON.stringify({message:'save kaede/'+path,content:b64(JSON.stringify(data)),sha:shas[path]||undefined})});
   let r=await send();
   if(r.status===409||r.status===422){const g=await fetch(GH+path,{headers:hdr(),cache:'no-store'});if(g.ok){shas[path]=(await g.json()).sha;r=await send()}}
-  if(!r.ok)return false;shas[path]=(await r.json()).content.sha;LS.set('gk2.shas',shas);return true}
+  if(!r.ok)return false;shas[path]=(await r.json()).content.sha;if(saveLocal())LS.set('gk2.shas2',shas);return true}
 async function sync(){if(!token||syncing)return;syncing=true;status();
   try{for(const path of Object.keys(dirty)){delete dirty[path];let ok=false;try{ok=await put(path)}catch(e){}if(!ok){dirty[path]=1;saveErr=true;break}saveErr=false}}
   finally{syncing=false;LS.set('gk2.dirty',dirty);status()}
@@ -374,7 +382,7 @@ async function sync(){if(!token||syncing)return;syncing=true;status();
 function flushAll(){clearTimeout(syncTm);sync()}
 function touchVals(t){const v=V(t);v.t=Date.now();saveLocal();mark('data/'+t+'.json')}
 function touchGrades(t){const g=G(t);g.t=Date.now();saveLocal();mark('grades/'+t+'.json')}
-function touchInk(key){const r=S.ink[key];r.t=Date.now();LS.set('gk2.ink.'+key,r);mark('data/'+key.split('__')[0]+'.json')}
+function touchInk(key){const r=S.ink[key];r.t=Date.now();mark('data/'+key.split('__')[0]+'.json');keepInk(key)}
 function status(){const el=document.getElementById('save');if(!el)return;
   el.className='save'+(token&&saveErr&&navigator.onLine!==false?' bad':'');
   el.textContent=!token?'このiPadに保存ずみ':(navigator.onLine===false)?'オフライン（iPadに保存ずみ）':saveErr?'送信できていません':(syncing||Object.keys(dirty).length)?'保存中…':'保存ずみ'}
@@ -391,11 +399,11 @@ async function pull(){let ch=await loadWeeks();if(!token)return ch;
   try{for(const dir of ['data','grades']){const r=await fetch(GH+dir,{headers:hdr(),cache:'no-store'});if(r.status===404)continue;if(!r.ok){saveErr=true;continue}
       for(const f of await r.json()){const path=dir+'/'+f.name,tid=f.name.replace(/\.json$/,'');if(shas[path]===f.sha)continue;
         const g=await fetch(GH+path,{headers:hdr({Accept:'application/vnd.github.raw+json'}),cache:'no-store'});if(!g.ok)continue;const x=await g.json();shas[path]=f.sha;
-        if(mergeRemote(path,x))ch=true}}
-    LS.set('gk2.shas',shas);if(ch)saveLocal()}catch(e){}
+        if(mergeRemote(path,x,dir==='data'?hotTid(tid):true))ch=true}}
+    if(saveLocal())LS.set('gk2.shas2',shas)}catch(e){}
   return ch}
 function openToday(){if(hashDone||S.screen!=='home'||location.hash!=='#today')return;const t=nextTask(ymd(Date.now()));if(t){hashDone=true;go('task',t.id)}}
-(async function connect(){const ch=await pull();if(ch&&!S.running)render();status();openToday();sync()})();
+(async function connect(){const ch=await pull();pruneInk();if(ch&&!S.running)render();status();openToday();sync()})();
 async function setToken(v){token=v;LS.set('gk2.token',v);if(!v)return '未設定';
   try{const r=await fetch(REPO,{headers:hdr(),cache:'no-store'});if(!r.ok){saveErr=true;return 'つながりません。鍵を確認してください（'+r.status+'）'}}catch(e){saveErr=true;return 'つながりません。通信を確認してください'}
   saveErr=false;await pull();Object.keys(S.vals).forEach(t=>{if(S.vals[t].t&&!shas['data/'+t+'.json'])mark('data/'+t+'.json',true)});Object.keys(S.grades).forEach(t=>{if(S.grades[t].t&&!shas['grades/'+t+'.json'])mark('grades/'+t+'.json',true)});return 'つながりました'}
@@ -479,7 +487,7 @@ function play(box){const ps=[...box.querySelectorAll('path')];if(!ps.length)retu
   (function next(){if(box._tk!==tk||i>=ps.length)return;const p=ps[i++],ms=Math.max(350,p.getTotalLength()*9);p.getBoundingClientRect();p.style.transition='stroke-dashoffset '+ms+'ms linear';p.style.strokeDashoffset=0;setTimeout(next,ms+250)})()}
 
 /* ---------- screens ---------- */
-function go(screen,task,pv){if(S.running)stopClock();if(screen!=='home')S.fed=null;S.screen=screen;S.task=task||null;S.preview=!!pv;LS.set('gk2.route',{task:screen==='task'&&!pv?task:null});render();window.scrollTo(0,0);
+function go(screen,task,pv){if(S.running)stopClock();if(screen!=='home')S.fed=null;S.screen=screen;S.task=task||null;S.preview=!!pv;LS.set('gk2.route',{task:screen==='task'&&!pv?task:null});if(screen==='task')ensureInk(task);render();window.scrollTo(0,0);
   if(screen!=='task')pull().then(ch=>{if(ch&&S.screen===screen)render()})}
 function render(){inks.length=0;if(S.screen==='task')renderTask();else if(S.screen==='parent')renderParent();else renderHome();status()}
 
@@ -972,7 +980,7 @@ app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[da
 /* ---------- parent ---------- */
 function verdict(got,max){const r=max?got/max:0;return r>=0.8?['a','定着']:r>=0.5?['b','復習が必要']:['c','学び直し']}
 function renderParent(){
-  const t=TASK[S.ptab]||TASKS[TASKS.length>BASE?BASE:0],v=V(t.id),g=G(t.id),T=total(t.id);S.ptab=t.id;
+  const t=TASK[S.ptab]||TASKS[TASKS.length>BASE?BASE:0],v=V(t.id),g=G(t.id),T=total(t.id);S.ptab=t.id;ensureInk(t.id);
   const rows=[];
   t.sections.forEach(s=>{let n=0;const sh=s.h.split('　')[0];rows.push(`<h3 style="margin-top:14px">${esc(s.h)}</h3>`);
    s.items.forEach(it=>{if(!it.k)return;const lab=it.scratch?'':(/^問/.test(it.q||'')?'':(++n)+'. ');
@@ -1065,7 +1073,7 @@ function pts(g,key,max,label){let h=label?`<span class="sub">${esc(label)}</span
 
 window.addEventListener('pagehide',()=>{if(S.running)stopClock();saveLocal();flushAll()});
 render();openToday();
-const BUILD='20261217094340';
+const BUILD='20261226021212';
 async function checkUpdate(){if(S.running)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     let tried='';try{tried=sessionStorage.getItem('gk2.upd')||''}catch(e){}
     if(v&&v!==BUILD&&tried!==v){try{sessionStorage.setItem('gk2.upd',v)}catch(e){}try{await fetch(location.href.split('#')[0],{cache:'reload'})}catch(e){}location.reload()}}catch(e){}}
