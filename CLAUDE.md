@@ -14,7 +14,7 @@
 - `index.html` … アプリ全体（1ファイル）。変更したら必ず `./deploy.sh "説明"` で反映（BUILD番号と version.json を更新して push する。手で git push だけすると端末が更新に気づかない）
 - `weeks/index.json` … 週IDの配列（古い順）。`weeks/<月曜の日付>.json` … 1週間分
 - `kv/` … 書き順データ（KanjiVG, CC BY-SA 3.0）。触らない
-- `tools/furigana.py` … ふりがな付け。`tools/check_week.py` … 週ファイルの検査。`tools/render_ink.py` … 手書きを画像にする
+- `tools/fig.py` … 週ファイルの図（SVG）を作る。`tools/furigana.py` … ふりがな付け。`tools/check_week.py` … 週ファイルの検査。`tools/render_ink.py` … 手書きを画像にする
 - `plan/progress.json` … 進み具合（習った漢字、扱った単元、弱点、次にやること）。毎回更新する
 - 学習計画の全体像は `plan/plan.md`
 
@@ -32,6 +32,7 @@ ITEM のどれか:
  {"k":"long","id","q","rows":3,"en":true(英語),"model","sample":模範解答の例(任意),"rubric","pts":0,"why":任意}
  {"sub":"小見出し"}
 ```
+- **図（2026-12-26 追加。父親の希望）**: section・choice・fill・long に `"fig":SVGの文字列`（任意で `"figAlt":説明`）を付けると、note/passage の下・問題文の下に図が出る。ink に `fig` を付けると図が**手書きわくの背景**になり、本人が図に数字を書きこんだり、グラフの点や線をかいたりできる（そのときSVGは幅1000・高さ＝その ink の `h`。答え合わせの書き直しわく・保護者の採点画面・AIチェックの画像・`render_ink.py` にも図が重なる）。図は `tools/fig.py` で作る（`line_graph` 折れ線グラフ（`blank=True` で目もりだけ＝かかせる用）・`cuboid` 直方体/立方体の見取り図・`cube_net` 展開図・`grid` 方眼・`lines` 自由な線）。図の線は青灰色、本人の字は黒。図の中の字は数字・単位・短いことばだけ（ふりがなは付かないので KNOWN の字かかな）。`fig.png(svg, path)` で画像にして見た目を確かめてから入れる。`check_week.py` が形（スクリプトやリンクがないか、ink の高さ）を検査する
 - 同じ日の中で `id` は重複させない。宿題（days）は全部 `pts:0`。土曜テストは合計ちょうど50点
 - 答えはすべて手書き。`b[].a` と `model` は正答（提出後に赤字で表示される）。`why` は答えの下に出る解説。**宿題の問題には必ず `why` を付ける**（まちがえたとき、これを読んで解き直すため。計算は途中の式、読解は文章のどこに書いてあるか。カタカナ1字のなぞり書きだけは不要）
 - `long` の `model` は正答が1つに決まるとき（本人が ○× をつける）。英作文など自由に書く問題は `model` ではなく `sample`（模範解答の例。提出後に「Example（れい）」として出る。○× はつけない）を**必ず**入れる

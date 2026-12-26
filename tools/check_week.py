@@ -31,4 +31,18 @@ for it in items([s for d in w.get('days', []) for s in d['sections']] + (t or {}
         try:
             if abs(eval(e) - float(it['b'][0]['a'][0])) > 1e-9: err.append('wrong answer: %s' % it['tpl'])
         except Exception: pass
+# figures: an SVG string; no scripts, event handlers or outside links (it is shown with <img>, but keep it clean)
+def figs(secs):
+    for s in secs:
+        yield s.get('h', '')[:12], s.get('fig')
+        for it in s.get('items', []): yield it.get('id', '?'), it.get('fig')
+for where, f in figs([s for d in w.get('days', []) for s in d['sections']] + (t or {}).get('sections', [])):
+    if f is None: continue
+    if not isinstance(f, str) or not re.match(r'\s*<svg[\s>]', f): err.append('fig must be an SVG string: ' + where)
+    elif re.search(r'<script|\son\w+\s*=|href\s*=\s*["\'](?!#)|<foreignObject|<image', f, re.I): err.append('fig has script/link/image: ' + where)
+    elif len(f) > 60000: err.append('fig too large: ' + where)
+for it in items([s for d in w.get('days', []) for s in d['sections']] + (t or {}).get('sections', [])):
+    if it['k'] == 'ink' and it.get('fig'):
+        mh = re.search(r'viewBox="0 0 (\d+) (\d+)"', it['fig'])
+        if not mh or abs(int(mh.group(2)) * 1000 / int(mh.group(1)) - it['h']) > 2: err.append('ink fig must be 1000 wide and as tall as h: ' + it['id'])
 print('OK' if not err else '\n'.join(err)); sys.exit(1 if err else 0)

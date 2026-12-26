@@ -89,6 +89,7 @@ h1{font-size:1.7rem}
 .item.calc>.inkbox.cs{margin-right:0}
 @media(max-width:560px){.item.calc{grid-template-columns:1fr}}
 canvas.ink.ro{touch-action:auto}
+.inkbox[data-fig]{width:100%;max-width:720px}.fig{margin:4px 0 8px;text-align:center}.fig img{display:inline-block;max-width:100%;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:10px}
 canvas.ink{display:block;width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--sheet);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas.ink.ruled{background-image:repeating-linear-gradient(to bottom,transparent 0 63px,var(--line) 63px 64px)}
 .inktools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.inktools .btn.on{background:#ffe3ec;border-color:#f06292;color:#c2185b}canvas.ink.erasing{outline:3px dashed #f06292;outline-offset:-3px;cursor:cell}
@@ -685,11 +686,12 @@ function aiKeys(t){const L=[];items(t).forEach(it=>{if(it.scratch)return;
   if(it.k==='kanji'){if(it.rq)L.push({key:it.id+'.y',q:'「'+it.rq[0]+'」の読みをひらがなで',ans:[it.rq[1]],kind:'reading'});if(it.wq)L.push({key:it.id+'.w',q:'「'+it.wq[0]+'」を漢字で',ans:[it.wq[1]],kind:'kanji'})}
   else if(it.k==='fill'){const q=unf((it.q?it.q+' ／ ':'')+it.tpl);it.b.forEach((b,i)=>L.push({key:it.id+'.'+i,q:q+(it.b.length>1?'（'+(i+1)+'つ目の空らん）':''),ans:b.a,kind:b.t==='num'?'number':'blank',o:true,pts:it.each?it.pts:0}));
     if(it.work)L.push({key:it.id+'.w',q:unf(it.q||it.tpl)+' の'+unf(it.work.label),ans:[it.work.model],kind:'work',m:true,pts:it.work.pts||0})}
-  else if(it.k==='ink'&&it.model)L.push({key:it.id,q:unf(it.q),ans:[it.model],kind:it.cls==='s'?'kanji':'ink',m:true,pts:it.pts||0});
+  else if(it.k==='ink'&&it.model){const fk=figKey(it.fig);L.push({key:it.id,q:unf(it.q)+(fk?'（図に書きこむ問題。うすい色の線が問題の図、黒い線が子どもの書きこみ）':''),ans:[it.model],kind:it.cls==='s'?'kanji':'ink',m:true,pts:it.pts||0,fig:fk,h:it.h})}
   else if(it.k==='long'&&it.model&&!it.en)L.push({key:it.id,q:unf(it.q),ans:[it.model],kind:'long',m:true,pts:it.pts||0})});
   return L.filter(x=>hasInk(t.id,x.key))}
 function inkSheets(t,L){const tiles=[];L.forEach((x,n)=>{const st=((S.ink[ikey(t.id,x.key)]||{}).s||[]).map(y=>y.split(',').map(Number));let my=0;st.forEach(p=>{for(let i=1;i<p.length;i+=2)my=Math.max(my,p[i])});
-    const sc=0.5,h=Math.round((my+40)*sc)+26,c=document.createElement('canvas');c.width=500;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,500,h);
+    const fi=x.fig&&FIMG[x.fig]&&FIMG[x.fig].complete&&FIMG[x.fig].naturalWidth?FIMG[x.fig]:null,fh=fi?(+x.h||0):0;if(fi)my=Math.max(my,fh-40);
+    const sc=0.5,h=Math.round((my+40)*sc)+26,c=document.createElement('canvas');c.width=500;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,500,h);if(fi)g.drawImage(fi,0,24,500,fh*sc);
     g.strokeStyle='#000';g.fillStyle='#000';g.lineWidth=2;g.lineCap='round';g.lineJoin='round';
     st.forEach(p=>{if(p.length<4){g.beginPath();g.arc(p[0]*sc,p[1]*sc+24,1.5,0,7);g.fill();return}g.beginPath();g.moveTo(p[0]*sc,p[1]*sc+24);for(let i=2;i<p.length;i+=2)g.lineTo(p[i]*sc,p[i+1]*sc+24);g.stroke()});
     g.fillStyle='#d00';g.font='bold 16px sans-serif';g.fillText('#'+(n+1),4,16);g.strokeStyle='#bbb';g.lineWidth=1;g.strokeRect(0.5,0.5,499,h-1);tiles.push(c)});
@@ -698,7 +700,7 @@ function inkSheets(t,L){const tiles=[];L.forEach((x,n)=>{const st=((S.ink[ikey(t
 async function aiCheckTask(t,force){if(!akey)return;const v=V(t.id);if(v.aicq)return;const L=aiKeys(t).filter(x=>force||!(v.aic||{})[x.key]);if(!L.length)return;
   v.aic=v.aic||{};v.aicq=1;if((S.screen==='task'&&S.task===t.id)||S.screen==='parent')render();
   const test=!!t.test;
-  try{for(let i=0;i<L.length;i+=40){const part=L.slice(i,i+40),sheets=inkSheets(t,part);
+  try{await figReady(L);for(let i=0;i<L.length;i+=40){const part=L.slice(i,i+40),sheets=inkSheets(t,part);
     const list=part.map((x,n)=>`#${n+1} [${x.kind}] 問題: ${x.q} ／ 正答: ${x.ans.join(' または ')}${test&&x.m?' ／ 配点 '+x.pts:''}`).join('\n');
     const ask=`A 10-year-old Japanese boy (grade 4, international school) wrote these answers by hand on an iPad. The image(s) show his answer boxes, each labelled #n in red. Compare each with the correct answer below and judge it.
 ${list}
@@ -764,6 +766,12 @@ function total(t){const r={got:0,max:0,pend:0,lv:{}};items(TASK[t]).forEach(it=>
 /* ---------- helpers ---------- */
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const unf=s=>String(s==null?'':s).replace(/｜([^《｜]+)《[^》]+》/g,'$1');
+/* 図（週ファイルの fig：SVGの文字列）。<img> と背景で出すので、図の中のスクリプトは動かない。オフラインでもそのまま出る */
+const FIGK=new Map(),FIG={},FIMG={};
+const figURL=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+function figKey(svg){if(typeof svg!=='string'||!/^\s*<svg[\s>]/.test(svg))return '';let k=FIGK.get(svg);if(!k){k='f'+FIGK.size;FIGK.set(svg,k);FIG[k]=svg;const im=new Image();im.src=figURL(svg);FIMG[k]=im}return k}
+function figHTML(svg,alt){return figKey(svg)?`<div class="fig"><img src="${figURL(svg)}" alt="${esc(alt||'図')}"></div>`:''}
+async function figReady(L){await Promise.all(L.filter(x=>x.fig&&FIMG[x.fig]).map(x=>{const im=FIMG[x.fig];return im.complete?0:(im.decode?im.decode():new Promise(r=>{im.onload=im.onerror=r})).catch(()=>{})}))}
 const rich=s=>esc(s).replace(/｜([^《｜]+)《([^》]+)》/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/【(.+?)】/g,'<span class="tg">$1</span>').replace(/\n/g,'<br>');
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const app=document.getElementById('app'),modal=document.getElementById('modal');
@@ -779,6 +787,7 @@ let penSeen=false,penDown=false;const inks=[];
 document.addEventListener('touchmove',e=>{if(penDown&&e.cancelable)e.preventDefault()},{passive:false});
 function mkInk(host,key,lh,ro,ruled,free,onchg,row){
   const c=document.createElement('canvas');c.className='ink'+(ruled?' ruled':'')+(ro?' ro':'');c.style.aspectRatio='1000/'+lh;c.setAttribute('aria-label','手書きのわく');host.appendChild(c);
+  {const fk=host.dataset&&host.dataset.fig;if(fk&&FIG[fk]){c.style.background='#fff url("'+figURL(FIG[fk])+'") 0 0/100% 100% no-repeat';c.classList.add('figbg')}}
   const strokes=()=>((S.ink[key]||{}).s||[]);
   let cur=null,drawer=null,er=false,erPrev=null;const hist=[];
   function draw(){const w=c.clientWidth;if(!w)return;const dpr=window.devicePixelRatio||1;const W=Math.round(w*dpr),H=Math.round(w*lh/1000*dpr);
@@ -1124,7 +1133,8 @@ function itemHTML(t,it,n,ro,side){
   const num=n?`<span class="n">${n}</span>`:'';
   const sf=V(tid).self||{},canMark=ro&&t.hw&&!S.preview;
   const big=it.k==='long'||(it.k==='ink'&&it.cls!=='s');
-  const RT=key=>canMark&&key?`<div class="retry" data-rt="${key}" ${sf[key]===0?'':'hidden'}><b>もういちど、正しいこたえを かこう</b>${big?`<div class="inkbox" data-ink="${key}.r" data-h="300" data-ruled="1"></div>`:`<span class="ib" data-ink="${key}.r" data-h="${bh({w:12})}" data-mini="1" style="width:${bw({w:12})}px"></span>`}</div>`:'';
+  const FG=it.fig&&it.k!=='ink'?figHTML(it.fig,it.figAlt):'',FK=it.k==='ink'?figKey(it.fig):'';
+  const RT=key=>canMark&&key?`<div class="retry" data-rt="${key}" ${sf[key]===0?'':'hidden'}><b>もういちど、正しいこたえを かこう</b>${big?(FK?`<div class="inkbox" data-ink="${key}.r" data-h="${it.h}" data-fig="${FK}"></div>`:`<div class="inkbox" data-ink="${key}.r" data-h="300" data-ruled="1"></div>`):`<span class="ib" data-ink="${key}.r" data-h="${bh({w:12})}" data-mini="1" style="width:${bw({w:12})}px"></span>`}</div>`:'';
   const SM=key=>canMark&&key?`${aiSug(t,key)}<span class="sm"><button class="mk o${sf[key]===1?' sel':''}" data-sm="${key}" data-val="1" aria-label="あっていた">○</button><button class="mk x${sf[key]===0?' sel':''}" data-sm="${key}" data-val="0" aria-label="ちがっていた">×</button></span>`:'';
   const A=(ro&&t.hw)?(x,key)=>(x?`<p class="ansline"><span>こたえ：${esc(x)}</span>${SM(key)}</p>${RT(key)}`:'')+(it.why?`<p class="whyline">${rich(it.why)}</p>`:''):()=>'';
   if(it.k==='kanji'){const sq=(k,lab,bg)=>`<div><span class="sub">${lab}</span><div class="inkbox sq" data-ink="${it.id}.${k}" data-h="1000" data-mini="1" ${bg?`data-kvbg="${esc(it.ch)}"`:`data-kch="${esc(it.ch)}"`}></div>${bg?'':`<span class="kst" data-kst="${it.id}.${k}"></span>`}</div>`;
@@ -1137,14 +1147,14 @@ function itemHTML(t,it,n,ro,side){
   if(it.k==='fill'){let i=0;
     const body=rich(it.tpl).split('{}').map((seg,j,arr)=>{if(j===arr.length-1)return seg;const b=it.b[i],k=it.id+'.'+i;i++;
       return seg+`<span class="ib" data-ink="${k}" data-h="${bh(b)}" data-mini="1" style="width:${bw(b)}px"></span>`}).join('');
-    return `<div class="item${side?' calc':''}">${side?'<div class="cm">':''}${it.q?`<p class="q">${num}${rich(it.q)}</p>`:''}
+    return `<div class="item${side?' calc':''}">${side?'<div class="cm">':''}${it.q?`<p class="q">${num}${rich(it.q)}</p>`:''}${FG}
       ${it.work?`<div class="inkbox" data-ink="${it.id}.w" data-h="420"><span class="sub">${rich(it.work.label)}</span></div>`:''}
       <p class="q">${it.q?'':num}${body}</p>${A(it.b.map(b=>b.a[0]).join('、')+(it.work?'　（'+unf(it.work.label)+'：'+it.work.model+'）':''),it.id)}${side?`</div><div class="inkbox cs" data-ink="${it.id}.c" data-h="520" data-free="1"><span class="sub">けいさん</span></div>`:''}</div>`}
   if(it.k==='choice'){const lab=it.lab||'ABCD',wide=it.opts.some(o=>o.length>22);
-    return `<div class="item"><p class="q">${num}${rich(it.q)}</p><div class="opts${wide?' wide':''}" role="radiogroup">${it.opts.map((o,i)=>
+    return `<div class="item"><p class="q">${num}${rich(it.q)}</p>${FG}<div class="opts${wide?' wide':''}" role="radiogroup">${it.opts.map((o,i)=>
       `<button class="opt${v[it.id]===lab[i]?' on':''}" role="radio" aria-checked="${v[it.id]===lab[i]}" data-c="${it.id}" data-v="${lab[i]}" ${dis}><i>${lab[i]}</i><span>${esc(o)}</span></button>`).join('')}</div>${(ro&&t.hw)?`<p class="ansline"><span>こたえ：${esc(it.a)}</span><span class="auto ${v[it.id]===it.a?'o':'x'}">${v[it.id]===it.a?'○':'×'}</span></p>${canMark&&v[it.id]!==it.a?`<div class="retry" data-rt="${it.id}"><b>もういちど、正しいこたえを えらぼう</b><div class="opts${wide?' wide':''}">${it.opts.map((o,i)=>`<button class="opt${(V(tid).rc||{})[it.id]===lab[i]?' on':''}" data-rc="${it.id}" data-v="${lab[i]}"><i>${lab[i]}</i><span>${esc(o)}</span></button>`).join('')}</div><span class="rcres" data-rcres="${it.id}">${(V(tid).rc||{})[it.id]===it.a?'○ せいかい！':''}</span></div>`:''}`+(it.why?`<p class="whyline">${rich(it.why)}</p>`:''):''}</div>`}
-  if(it.k==='ink')return `<div class="item"><p class="q">${it.scratch?'':num}${it.scratch?`<span class="sub">${esc(it.q)}</span>`:rich(it.q)}</p><div class="inkbox ${it.cls||''}" data-ink="${it.id}" data-h="${it.h}" ${it.ruled?'data-ruled="1"':''}></div>${A(it.model,it.scratch?null:it.id)}</div>`;
-  if(it.k==='long')return `<div class="item${it.en?' en':''}"><p class="q">${rich(it.q)}</p><div class="inkbox" data-ink="${it.id}" data-h="${lhW(tid,it)}" ${rowAttr(tid,it)}></div>${A(it.model,it.id)}${(ro&&t.hw&&it.sample)?`<p class="ansline sample"><span><b>${it.en?'Example（れい）':'れい'}：</b>${esc(it.sample)}</span></p><p class="sub">${it.en?'Your answer can be different. Compare: how many sentences? Is there a reason?':'こたえは 1つでは ありません。じぶんの文と くらべてみよう。'}</p>`:''}${(ro&&t.hw&&it.en)?aiHTML(t,it,false):''}</div>`;
+  if(it.k==='ink')return `<div class="item"><p class="q">${it.scratch?'':num}${it.scratch?`<span class="sub">${esc(it.q)}</span>`:rich(it.q)}</p><div class="inkbox ${it.cls||''}" data-ink="${it.id}" data-h="${it.h}" ${it.ruled&&!FK?'data-ruled="1"':''}${FK?` data-fig="${FK}"`:''}></div>${A(it.model,it.scratch?null:it.id)}</div>`;
+  if(it.k==='long')return `<div class="item${it.en?' en':''}"><p class="q">${rich(it.q)}</p>${FG}<div class="inkbox" data-ink="${it.id}" data-h="${lhW(tid,it)}" ${rowAttr(tid,it)}></div>${A(it.model,it.id)}${(ro&&t.hw&&it.sample)?`<p class="ansline sample"><span><b>${it.en?'Example（れい）':'れい'}：</b>${esc(it.sample)}</span></p><p class="sub">${it.en?'Your answer can be different. Compare: how many sentences? Is there a reason?':'こたえは 1つでは ありません。じぶんの文と くらべてみよう。'}</p>`:''}${(ro&&t.hw&&it.en)?aiHTML(t,it,false):''}</div>`;
   return ''}
 
 let clockTm=null,lastLocal=0;
@@ -1166,7 +1176,7 @@ function renderTask(){
    ${pv?'<p class="banner noruby">保護者用のプレビューです。書きこみはできません。</p>':ro?`<p class="banner">${t.hw?(v.rev?'こたえあわせも おわりました。おつかれさまでした。':'こたえあわせをしよう。赤い字のこたえとくらべて、あっていたら ○、ちがっていたら × をおしましょう。'):'このテストは出しました。おつかれさまでした。'}</p>`:''}
    <p class="banner red" id="timeup" hidden>時間です。ここまでにして、下の「おわる」をおしましょう。</p>
    ${t.sections.map(s=>{let n=0;return `<section class="sec${s.en?' en':''}"><h3>${rich(s.h)}</h3>${s.note?`<p class="note">${rich(s.note)}</p>`:''}
-     ${s.passage?`<div class="passage">${s.passage.map(p=>`<p>${rich(p)}</p>`).join('')}</div>`:''}
+     ${s.passage?`<div class="passage">${s.passage.map(p=>`<p>${rich(p)}</p>`).join('')}</div>`:''}${s.fig?figHTML(s.fig,s.figAlt):''}
      <div class="${s.grid?'kgrid':''}" style="${s.grid?'':'display:flex;flex-direction:column;gap:16px'}">${s.items.map(it=>itemHTML(t,it,(it.k&&!it.scratch&&!it.sub&&!/^問/.test(it.q||''))?(++n)+'.':'',ro,it.k==='fill'&&s.items.some(x=>x.scratch))).join('')}</div></section>`}).join('')}
    ${ro&&!pv&&t.hw?`<section class="sec" id="review"><h3>ふりかえり</h3>
      ${akey?'<p class="sub noruby">AIの○×の案が出ます。自分の字と赤い答えを見くらべて、○か×をじぶんで押そう。</p>':''}
@@ -1260,7 +1270,7 @@ function renderParent(){
       rows.push(`<div class="g"><div class="gq">漢字「${esc(it.ch)}」（${esc(it.st||'')}画）</div><div class="ga"><div class="row">${['t','a','b'].map(k=>`<div><div class="inkbox sq" data-ink="${it.id}.${k}" data-h="1000"></div>${k!=='t'?`<span class="sub">${sc(k)}画で書いた</span>`:''}</div>`).join('')}</div>
         ${it.rq?`<div class="row"><div class="inkbox" style="width:${bw({w:8})}px" data-ink="${it.id}.y" data-h="${bh({w:8})}"></div><span class="model">${esc(it.rq[0])}＝${esc(it.rq[1])}</span></div>`:''}
         ${it.wq?`<div class="row"><div class="inkbox" style="width:${bw({w:8})}px" data-ink="${it.id}.w" data-h="${bh({w:8})}"></div><span class="model">${esc(it.wq[0])}＝${esc(it.wq[1])}</span></div>`:''}</div><div class="gm"></div></div>`)}
-    else if(it.k==='ink'){rows.push(`<div class="g"><div class="gq">${esc(sh)} ${lab}${rich(it.q)}</div><div class="ga"><div class="inkbox ${it.cls==='s'?'s':''}" data-ink="${it.id}" data-h="${it.h}"></div>${it.model?`<div class="model">正答：${esc(it.model)}</div>`:''}${it.view?`<div class="model">${esc(it.view)}</div>`:''}</div><div class="gm">${it.pts?pts(g,it.id,it.pts):''}</div></div>`)}
+    else if(it.k==='ink'){rows.push(`<div class="g"><div class="gq">${esc(sh)} ${lab}${rich(it.q)}</div><div class="ga"><div class="inkbox ${it.cls==='s'?'s':''}" data-ink="${it.id}" data-h="${it.h}"${figKey(it.fig)?` data-fig="${figKey(it.fig)}"`:''}></div>${it.model?`<div class="model">正答：${esc(it.model)}</div>`:''}${it.view?`<div class="model">${esc(it.view)}</div>`:''}</div><div class="gm">${it.pts?pts(g,it.id,it.pts):''}</div></div>`)}
     else if(it.k==='long'){rows.push(`<div class="g"><div class="gq">${esc(sh)} ${rich(it.q)}</div><div class="ga"><div class="inkbox" style="width:100%" data-ink="${it.id}" data-h="${lhW(t.id,it)}" ${bigW(t.id,it)?`data-row="${WROW}"`:''}></div>
        ${it.model?`<div class="model">解答例：${esc(it.model)}</div>`:''}${it.rubric?`<div class="model">採点の目安：${esc(it.rubric)}</div>`:''}${it.view?`<div class="model">${esc(it.view)}</div>`:''}${it.en?'':aiNote(t,it.id)}${it.en?aiHTML(t,it,true)+(akey&&hasInk(t.id,it.id)?`<div class="row"><button class="btn ghost sm" data-ai="${it.id}">AIで採点する${(v.ai||{})[it.id]?'（やり直し）':''}</button></div>`:''):''}</div><div class="gm">${it.pts?pts(g,it.id,it.pts):''}</div></div>`)}
    })});
@@ -1336,7 +1346,7 @@ function pts(g,key,max,label){let h=label?`<span class="sub">${esc(label)}</span
 
 window.addEventListener('pagehide',()=>{if(S.running)stopClock();saveLocal();flushAll()});
 render();openToday();
-const BUILD='20261226022221';
+const BUILD='20261226022836';
 async function checkUpdate(){if(S.running)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     let tried='';try{tried=sessionStorage.getItem('gk1.upd')||''}catch(e){}
     if(v&&v!==BUILD&&tried!==v){try{sessionStorage.setItem('gk1.upd',v)}catch(e){}try{await fetch(location.href.split('#')[0],{cache:'reload'})}catch(e){}location.reload()}}catch(e){}}
