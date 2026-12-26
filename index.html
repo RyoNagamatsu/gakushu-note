@@ -547,9 +547,13 @@ function touchInk(key){const r=S.ink[key];r.t=Date.now();LS.set('gk1.ink.'+key,r
 function status(){const el=document.getElementById('save');if(!el)return;
   el.className='save'+(token&&saveErr&&navigator.onLine!==false?' bad':'');
   el.textContent=!token?'このiPadに保存ずみ':(navigator.onLine===false)?'オフライン（iPadに保存ずみ）':saveErr?'送信できていません':(syncing||Object.keys(dirty).length)?'保存中…':'保存ずみ'}
-async function loadWeeks(){try{const r=await fetch('weeks/index.json',{cache:'no-store'});if(!r.ok)return false;const ids=(await r.json()).slice(-8);
-    const list=(await Promise.all(ids.map(id=>fetch('weeks/'+id+'.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null)))).filter(Boolean);
-    if(list.length&&JSON.stringify(list)!==JSON.stringify(LS.get('gk1.weeks')||[])){LS.set('gk1.weeks',list);if(!S.running){setWeeks(list);return true}}}catch(e){}
+/* 週は全部読みこむ（ポイント・優勝の記録は1wから数えるため。2026-12-26「JFLやJ3の結果が消えた」）。端末の控え（localStorage）には容量のため新しい8週だけ入れ、古い週はオフラインでも sw.js の保存分から読む */
+let weeksSig='';
+async function loadWeeks(){try{const r=await fetch('weeks/index.json',{cache:'no-store'});if(!r.ok)return false;const ids=await r.json();
+    const got=await Promise.all(ids.map(id=>fetch('weeks/'+id+'.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null)));
+    const list=got.filter(Boolean),recent=got.slice(-8).filter(Boolean);
+    if(recent.length&&JSON.stringify(recent)!==JSON.stringify(LS.get('gk1.weeks')||[]))LS.set('gk1.weeks',recent);
+    const sig=JSON.stringify(list);if(list.length&&sig!==weeksSig&&!S.running){weeksSig=sig;setWeeks(list);return true}}catch(e){}
   return false}
 async function pull(){let ch=await loadWeeks();if(!token)return ch;
   try{for(const dir of ['data','grades']){const r=await fetch(GH+dir,{headers:hdr(),cache:'no-store'});if(r.status===404)continue;if(!r.ok){saveErr=true;continue}
@@ -1346,7 +1350,7 @@ function pts(g,key,max,label){let h=label?`<span class="sub">${esc(label)}</span
 
 window.addEventListener('pagehide',()=>{if(S.running)stopClock();saveLocal();flushAll()});
 render();openToday();
-const BUILD='20261226022836';
+const BUILD='20261226023652';
 async function checkUpdate(){if(S.running)return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
     let tried='';try{tried=sessionStorage.getItem('gk1.upd')||''}catch(e){}
     if(v&&v!==BUILD&&tried!==v){try{sessionStorage.setItem('gk1.upd',v)}catch(e){}try{await fetch(location.href.split('#')[0],{cache:'reload'})}catch(e){}location.reload()}}catch(e){}}
