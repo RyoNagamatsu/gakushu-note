@@ -708,5 +708,110 @@
   "next": "準1級を2027年7月（夏休み）に英検S-CBTで受験（7月の一時帰国中。11/18 父親から）。S-CBTは日本国内の会場のみ。スピーキングはパソコンに向かって話して録音する形",
   "grade2_passed": true
  },
- "math_note": "第10週: 月・火に小数のたし算ひき算（新）、水に変わり方（新）。新しい単元の日の文章題は前の単元から。金曜に1段上の応用（2段の小数の文章題、ぼうの数のきまり、植木算＋代金）。数字の1が7や2に見える（テストで親が○に直した）ので、月曜のnoteで1をまっすぐ書くよう伝えた。【2026-12-26 父親の希望】期限を決めず定着度に合わせてどんどん進める（8割以上の単元は次へ、1週2単元も可。小4後は小5→小6→受験算数） 第11週: 小数・変わり方の代金は8割以上なので次へ。月に折れ線グラフ（新、tools/fig.py の図）、木に直方体と立方体（新）。変わり方「はじめ＋ふえる×回数」は毎日少しずつ。"
+ "math_note": "第10週: 月・火に小数のたし算ひき算（新）、水に変わり方（新）。新しい単元の日の文章題は前の単元から。金曜に1段上の応用（2段の小数の文章題、ぼうの数のきまり、植木算＋代金）。数字の1が7や2に見える（テストで親が○に直した）ので、月曜のnoteで1をまっすぐ書くよう伝えた。【2026-12-26 父親の希望】期限を決めず定着度に合わせてどんどん進める（8割以上の単元は次へ、1週2単元も可。小4後は小5→小6→受験算数） 第11週: 小数・変わり方の代金は8割以上なので次へ。月に折れ線グラフ（新、tools/fig.py の図）、木に直方体と立方体（新）。変わり方「はじめ＋ふえる×回数」は毎日少しずつ。",
+ "english_topics_used": {
+  "1w": [
+   "Write 2 sentences",
+   "Write 5 sentences about what you did today",
+   "Why did fewer students break the rule?",
+   "Write 3 sentences",
+   "At your school, students run in the hallway. Write 4–5 sentences: (1) What is the problem?",
+   "Which swimmers improved the most?",
+   "Write 3 sentences about the best thing that happened this week",
+   "According to members, what is the best part of a tool library?",
+   "Write 2 sentences about a time you were resilient",
+   "What is one rule at your school?"
+  ],
+  "2w": [
+   "Write 3 sentences about your favorite food",
+   "What did the tidy-desk students do better?",
+   "Write 5 sentences about what you did last weekend",
+   "According to the teachers, what is the goal of cleaning?",
+   "Should students clean their own school?",
+   "How many people stopped to listen?",
+   "Many students forget to bring their homework. Write 4–5 sentences: (1) What is the problem?",
+   "Which students did better on memory tests?",
+   "Write 3 sentences about something you learned this week (at school or at home)",
+   "Some students do not bring a water bottle to school. Write 4–5 sentences: (1) Why is this a problem?"
+  ],
+  "3w": [
+   "Write 4 sentences about what you did last weekend",
+   "What did the researchers put on the horses?",
+   "Should students have a longer lunch break?",
+   "How much does the school pay for electricity now?",
+   "Should every school put solar panels on its roof?",
+   "When did the children learn the new words?",
+   "Many children spend too much time on tablets and games. Write 5 sentences: (1) Why is this a problem?",
+   "What have some octopuses learned to do in aquariums?",
+   "What did you learn this week?",
+   "Many people use plastic bags when they go shopping. Write 4–5 sentences: (1) Why is this a problem?"
+  ],
+  "4w": [
+   "What do bees carry from one flower to another?",
+   "Should students wear school uniforms?",
+   "Is it better to live in a big city or in a small town?",
+   "Some people say that schools should use less electricity. What do you think about that?",
+   "Do you think people waste too much food?",
+   "Do you think children should have their own smartphones?",
+   "In many big cities, there are too many cars, and the air is dirty. Write 5 sentences: (1) Why is this a problem?"
+  ],
+  "5w": [
+   "Do you think children should learn how to cook at school?",
+   "Why does the tree stop making the green material in autumn?",
+   "Is it better to live in a big city or in the countryside?",
+   "Should children have their own smartphones?",
+   "Should cities make more roads only for bicycles?",
+   "Should schools give students more time for sports?",
+   "Many shops give free plastic bags to their customers. Some people say shops should stop giving free plastic bags. Do you agree?"
+  ],
+  "6w": [
+   "Is it better to read paper books or e-books?",
+   "Should children have their own smartphones?",
+   "Should cities build more bike lanes?",
+   "Is it good for students to learn cooking at school?",
+   "Should people turn off lights and air conditioners more often to save energy?",
+   "Some schools have a garden where students grow vegetables. Should every school have a vegetable garden?"
+  ],
+  "7w": [
+   "Is it better to have one long summer vacation or several short vacations?",
+   "Should students use tablets in every class?",
+   "Is it better to live in a big city or in the countryside?",
+   "Should every child have a pet?",
+   "Should cities turn off some street lights at night to save energy?",
+   "Many people still use plastic bags when they go shopping. Should everyone bring their own bag instead?"
+  ],
+  "8w": [
+   "Should students have homework on weekends?",
+   "Is it better to read paper books or e-books?",
+   "Should schools have more time for sports?",
+   "Should more people use buses and trains instead of cars?",
+   "Should children under 12 have their own smartphones?",
+   "Some people say every house should have solar panels on the roof. Do you agree?"
+  ],
+  "9w": [
+   "Is it better to live in a big city or in the countryside?",
+   "Should summer holidays be longer?",
+   "Should shops stop giving free plastic bags?",
+   "Is it good for children to learn to cook?",
+   "Should people use buses and trains more than cars?",
+   "Some people say cities should have more parks and trees. Do you agree?"
+  ],
+  "10w": [
+   "Should students clean their own classrooms?",
+   "Should cities use more electric buses?",
+   "Is it better to read paper books or e-books?",
+   "Should people use less air conditioning to save energy?",
+   "Should every child have a pet?",
+   "Should every school have a vegetable garden?"
+  ],
+  "11w": [
+   "Should cities make more bicycle lanes?",
+   "Is it better to read paper books than e-books?",
+   "Is it better to have a few close friends or many friends?",
+   "Should children help cook dinner at home?",
+   "Should people turn off the lights when they leave a room?",
+   "Should towns plant more trees along the streets?"
+  ]
+ },
+ "english_topics_note": "英作文（意見＋理由）のお題の記録。新しい週を作るときはここにあるお題と、似たお題（言いかえ・同じ話題）を使わず、作ったら足す。読解の設問も含む"
 }
