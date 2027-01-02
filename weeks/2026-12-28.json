@@ -1,0 +1,3151 @@
+{
+ "id": "2026-12-28",
+ "n": 12,
+ "label": "12w",
+ "days": [
+  {
+   "d": "2026-12-28",
+   "wd": "月",
+   "min": 25,
+   "sections": [
+    {
+     "h": "国語　｜漢字《かんじ》（曜）",
+     "note": "今週の 新しい ｜漢字《かんじ》は 1日 1字です。そのぶん、1年生・2年生の 字の ふくしゅうを して、土曜日の「たしかめテスト」に そなえます。手本の 書き｜順《じゅん》を 見てから「なぞる → 見て書く → もう｜一度《いちど》」の ｜順《じゅん》に、ゆっくり 書きます。",
+     "items": [
+      {
+       "k": "kanji",
+       "id": "k1",
+       "ch": "曜",
+       "on": "ヨウ",
+       "kun": "",
+       "st": 18,
+       "ex": [
+        [
+         "日曜日",
+         "にちようび"
+        ],
+        [
+         "曜日",
+         "ようび"
+        ]
+       ],
+       "rq": [
+        "土曜日",
+        "どようび"
+       ],
+       "wq": [
+        "ようび",
+        "曜日"
+       ],
+       "tip": "18画。左は「日」。右の 上は「ヨ」が 二つ ならびます。画数が 多いので、一画ずつ ゆっくり。"
+      }
+     ]
+    },
+    {
+     "h": "国語　｜漢字《かんじ》の ふくしゅう（先週の字・2年生の字）",
+     "note": "先週の テストで「半」の よこ線が 1本に 見えました。「半」は よこ線が 2本 あります（点 2つ → よこ線 2本 → たて線）。",
+     "items": [
+      {
+       "k": "ink",
+       "id": "kr1",
+       "q": "【のはら】で あそぶ。",
+       "h": 460,
+       "cls": "s",
+       "model": "野原",
+       "pts": 0,
+       "why": "「野」は 先週の 字。左は「里」の 形、右は「｜予《よ》」。「原」は「がんだれ」の 中に「白」と「小」。"
+      },
+      {
+       "k": "ink",
+       "id": "kr2",
+       "q": "学校の【もん】の 前で まつ。",
+       "h": 460,
+       "cls": "s",
+       "model": "門",
+       "pts": 0,
+       "why": "先週の 字。左右に「日」の 形が ならび、たて線は まっすぐ 長く。"
+      },
+      {
+       "k": "ink",
+       "id": "kr3",
+       "q": "パンを【はんぶん】に する。",
+       "h": 460,
+       "cls": "s",
+       "model": "半分",
+       "pts": 0,
+       "why": "「半」は 点 2つ、よこ線 2本、さいごに まん中の たて線。テストでは よこ線が 1本に 見えました。"
+      },
+      {
+       "k": "ink",
+       "id": "kr4",
+       "q": "大きな【ふね】に のる。",
+       "h": 460,
+       "cls": "s",
+       "model": "船",
+       "pts": 0,
+       "why": "左は「｜舟《ふね》（ふねへん）」、右の 下は「口」。9週目に「ム」に なった ことが あります。"
+      },
+      {
+       "k": "ink",
+       "id": "kr5",
+       "q": "明日は【はれ】だ。",
+       "h": 460,
+       "cls": "s",
+       "model": "晴れ",
+       "pts": 0,
+       "why": "左は「日」、右は「青」。｜送《おく》りがな「れ」。"
+      }
+     ]
+    },
+    {
+     "h": "国語　読み（2年生の字）",
+     "note": "声に 出して 読んでから 書きます。｜漢字《かんじ》 2字の ことばは 音読みが 多いです。",
+     "items": [
+      {
+       "k": "fill",
+       "id": "y1",
+       "tpl": "【作文】　{}",
+       "b": [
+        {
+         "a": [
+          "さくぶん"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「作（サク）」＋「文（ブン）」。文を 作る こと。"
+      },
+      {
+       "k": "fill",
+       "id": "y2",
+       "tpl": "【外国】　{}",
+       "b": [
+        {
+         "a": [
+          "がいこく"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「外（ガイ）」＋「国（コク）」。日本の 外の 国。"
+      },
+      {
+       "k": "fill",
+       "id": "y3",
+       "tpl": "【公園】　{}",
+       "b": [
+        {
+         "a": [
+          "こうえん"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「公（コウ）」＋「園（エン）」。みんなで あそべる ひろば。"
+      }
+     ]
+    },
+    {
+     "h": "国語　ことば（かぎ「 」の つかい方）",
+     "note": "人が 言った ことば（話した ことば）は、「 」で かこみます。「 」の 中の さいごには「。」を つけます。\n｜例《れい》：母が「早く ねなさい。」と 言った。",
+     "items": [
+      {
+       "k": "choice",
+       "id": "kg1",
+       "q": "「 」の つかい方が 正しいのは どれですか。",
+       "opts": [
+        "先生が「みんな、あつまって。」と 言った。",
+        "「先生が みんな、あつまって。」と 言った。",
+        "先生が みんな、「あつまって。と 言った。」"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "「 」で かこむのは、先生が 言った ことば「みんな、あつまって。」だけ。「先生が」や「と 言った」は 言った ことばでは ありません。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "choice",
+       "id": "kg2",
+       "q": "「ただいま。」と ぼくが 言うと、妹が「おかえり。」と こたえた。――「おかえり。」と 言ったのは だれですか。",
+       "opts": [
+        "ぼく",
+        "妹",
+        "母"
+       ],
+       "a": "イ",
+       "pts": 0,
+       "why": "「妹が『おかえり。』と こたえた」。「 」の すぐ 前に、だれが 言ったかが 書いて あります。",
+       "lab": "アイウ"
+      }
+     ]
+    },
+    {
+     "h": "国語　読んで答える（｜気持《きも》ちの わけ・｜気持《きも》ちの かわり方）",
+     "note": "「なぜ」の 答えは、① できごと ② ｜気持《きも》ち（うれしい・くやしい など）③「〜から。」で 書きます。先週の テストでも よく 書けて いました。\n｜気持《きも》ちの かわり方は「はじめは 〜が、さいごは 〜。」の 形で 書きます。\n｜例《れい》：「はじめは こわかったが、さいごは 楽しく なった。」",
+     "passage": [
+      "日曜日の 朝、そうたは 一人で パン｜屋《や》へ 行く ことに なりました。お母さんが かぜを ひいて ねて いたからです。はじめての 一人の 買い｜物《もの》で、そうたは どきどきして いました。店に 入ると、パンが たくさん ならんで いて、どれを 買えば よいか わからなく なりました。すると、店の 人が「何を さがして いるの？」と やさしく 聞いて くれました。そうたは メモを 見せて、食パンと メロンパンを 買う ことが できました。家に 帰ると、お母さんが「ありがとう。たすかったよ。」と 言いました。そうたは むねを はって、にっこり わらいました。"
+     ],
+     "items": [
+      {
+       "k": "choice",
+       "id": "dk1",
+       "q": "そうたが 一人で パン｜屋《や》へ 行く ことに なったのは、なぜですか。",
+       "opts": [
+        "お母さんが かぜで ねて いたから",
+        "パンが 安かったから",
+        "友だちに さそわれたから"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "2つ目の文に「お母さんが かぜを ひいて ねて いたからです」と あります。「〜からです」は わけを あらわします。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "long",
+       "id": "dk2",
+       "q": "さいごに そうたが むねを はって にっこり わらったのは、なぜですか。｜気持《きも》ちの ことばも 入れて 書きましょう。",
+       "rows": 2,
+       "pts": 0,
+       "model": "一人で 買い物が できて、お母さんに「ありがとう。」と 言われて、うれしかったから。",
+       "why": "できごと（一人で 買えた・お母さんに「ありがとう。たすかったよ。」と 言われた）＋ ｜気持《きも》ち（うれしい・とくいな ｜気持《きも》ち）＋「〜から。」。「むねを はる」は、じしんが ある ときの ようすです。"
+      },
+      {
+       "k": "long",
+       "id": "dk3",
+       "q": "そうたの ｜気持《きも》ちは どのように かわりましたか。「はじめは 〜が、さいごは 〜。」の 形で 書きましょう。",
+       "rows": 2,
+       "pts": 0,
+       "model": "はじめは どきどきして（しんぱいで）いたが、さいごは うれしく なった。",
+       "why": "はじめ：「どきどきして いました」（しんぱい）。さいご：「にっこり わらいました」（うれしい）。かわった きっかけは、店の 人が ｜助《たす》けて くれて、買い｜物《もの》が できた ことです。"
+      }
+     ]
+    },
+    {
+     "h": "算数　先週のふくしゅう（0の ある かけ算）",
+     "note": "先週の ｜宿題《しゅくだい》で、250 × 40 を 20000 と した ところが ありました（答えは 10000）。\n0を とって 計算し、あとで とった 0の 数だけ つけます。計算の 答えに もともと ある 0は ｜消《け》しません。\n｜例《れい》：250 × 40 → 25 × 4 ＝ 100。とった 0は 2つ（250 の 0 と 40 の 0）→ 100 に 0を 2つ つけて 10000。\n数字の 1 は、7 や 2 に 見えないよう、まっすぐ 1本で 書きます。",
+     "items": [
+      {
+       "k": "fill",
+       "id": "pz1",
+       "tpl": "150 × 60 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "9000"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "15 × 6 ＝ 90。とった 0は 2つ → 9000。"
+      },
+      {
+       "k": "fill",
+       "id": "pz2",
+       "tpl": "250 × 80 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "20000"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "25 × 8 ＝ 200（この 0は もとから ある 0）。とった 0は 2つ → 200 に 00 を つけて 20000。"
+      },
+      {
+       "k": "fill",
+       "id": "pz3",
+       "tpl": "答え {} 円",
+       "b": [
+        {
+         "a": [
+          "5000"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "｜代金《だいきん》：125 × 4 ＝ 500、とった 0は 1つ → 5000円。おつり：10000 － 5000 ＝ 5000円。",
+       "q": "1こ 125円の パンを 40こ 買って、10000円 出しました。おつりは 何円ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "125 × 40 ＝ 5000、10000 － 5000 ＝ 5000",
+        "pts": 0
+       }
+      },
+      {
+       "k": "ink",
+       "id": "psc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "算数　小数 × ｜整数《せいすう》（新しい ｜学習《がくしゅう》）",
+     "note": "小数 × ｜整数《せいすう》は、① 小数点が ない ものとして ｜整数《せいすう》の かけ算を する ② かけられる数と 同じ 数だけ、右から 数えて 小数点を うつ。\n｜例《れい》：1.2 × 3 → 12 × 3 ＝ 36 → 小数点を 1けた もどして 3.6\n｜例《れい》：2.5 × 4 → 25 × 4 ＝ 100 → 10.0 → さいごの 0 は ｜消《け》して 10",
+     "items": [
+      {
+       "k": "fill",
+       "id": "x1",
+       "tpl": "0.3 × 4 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "1.2"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "3 × 4 ＝ 12 → 小数点を 1けた もどして 1.2。"
+      },
+      {
+       "k": "fill",
+       "id": "x2",
+       "tpl": "1.2 × 3 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "3.6"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "12 × 3 ＝ 36 → 3.6。"
+      },
+      {
+       "k": "fill",
+       "id": "x3",
+       "tpl": "0.8 × 5 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "4"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "8 × 5 ＝ 40 → 4.0 → さいごの 0を ｜消《け》して 4。"
+      },
+      {
+       "k": "fill",
+       "id": "x4",
+       "tpl": "3.6 × 2 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "7.2"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "36 × 2 ＝ 72 → 7.2。"
+      },
+      {
+       "k": "fill",
+       "id": "x5",
+       "tpl": "2.5 × 4 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "10"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "25 × 4 ＝ 100 → 10.0 → 10。"
+      },
+      {
+       "k": "fill",
+       "id": "x6",
+       "tpl": "1.7 × 6 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "10.2"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "17 × 6 ＝ 102 → 10.2。"
+      },
+      {
+       "k": "ink",
+       "id": "xsc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "算数　｜文章題《ぶんしょうだい》（｜変《か》わり方・｜面積《めんせき》・わり算・｜角度《かくど》）",
+     "note": "｜式《しき》が 2つ いる ｜問題《もんだい》は、① 何を 先に 出すか ② つぎに 何を するか を 書いてから 計算します。\n｜例《れい》：はじめ 5 L、1分に 3 L ずつ → 5 ＋ 3 × 分",
+     "items": [
+      {
+       "k": "fill",
+       "id": "m1",
+       "tpl": "答え {} L",
+       "b": [
+        {
+         "a": [
+          "26"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "はじめの 数 5 と、ふえる 数 3 × 7 ＝ 21 を 分けて 考えます。5 ＋ 21 ＝ 26 L。",
+       "q": "水そうに 水が 5 L 入って います。1分に 3 L ずつ 水を 入れると、7分後には 何 L に なりますか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "5 ＋ 3 × 7 ＝ 26",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m2",
+       "tpl": "答え {} m²",
+       "b": [
+        {
+         "a": [
+          "180"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "長方形の ｜面積《めんせき》 ＝ たて × ｜横《よこ》。12 × 15 ＝ 180 m²。",
+       "q": "たて 12 m、｜横《よこ》 15 m の 長方形の 花だんが あります。｜面積《めんせき》は 何 m² ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "12 × 15 ＝ 180",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m3",
+       "tpl": "答え {} まい",
+       "b": [
+        {
+         "a": [
+          "12"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "同じ 数ずつ 分ける → わり算。96 ÷ 8 ＝ 12まい。",
+       "q": "96まいの 色紙を、8人で 同じ 数ずつ 分けます。1人 何まいに なりますか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "96 ÷ 8 ＝ 12",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m4",
+       "tpl": "答え {} ｜度《ど》",
+       "b": [
+        {
+         "a": [
+          "90"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "長い はりは 60分で 1｜回転《かいてん》（360｜度《ど》）。1分で 360 ÷ 60 ＝ 6｜度《ど》。15分で 6 × 15 ＝ 90｜度《ど》。",
+       "q": "時計の 長い はりは、15分で ｜何度《なんど》 回りますか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "360 ÷ 60 ＝ 6、6 × 15 ＝ 90",
+        "pts": 0
+       }
+      },
+      {
+       "k": "ink",
+       "id": "msc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "English　Words",
+     "note": "ponder = think about something carefully for a long time ／ immense = extremely large",
+     "en": true,
+     "items": [
+      {
+       "k": "choice",
+       "id": "v1",
+       "q": "She sat by the window to ______ the question before she answered.",
+       "opts": [
+        "emit",
+        "ponder",
+        "discard",
+        "yield"
+       ],
+       "a": "B",
+       "pts": 0,
+       "why": "\"ponder\" = think carefully for a long time.",
+       "en": true
+      },
+      {
+       "k": "choice",
+       "id": "v2",
+       "q": "The blue whale is an ______ animal. It is longer than a bus.",
+       "opts": [
+        "fragile",
+        "modest",
+        "immense",
+        "tedious"
+       ],
+       "a": "C",
+       "pts": 0,
+       "why": "\"immense\" = extremely large.",
+       "en": true
+      }
+     ]
+    },
+    {
+     "h": "English　Small letters and -s",
+     "note": "In the test you wrote \"Plant\" and \"town\". Use small letters in the middle of a sentence. When there are many, add -s (one town → many towns).",
+     "en": true,
+     "items": [
+      {
+       "k": "fill",
+       "id": "s1",
+       "tpl": "Trees help Town look nice.  →  Trees help {} look nice.",
+       "b": [
+        {
+         "a": [
+          "towns"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "\"towns\": a small letter in the middle of a sentence, and -s because we mean many towns."
+      },
+      {
+       "k": "fill",
+       "id": "s2",
+       "tpl": "I have many Friend at school.  →  many {}",
+       "b": [
+        {
+         "a": [
+          "friends"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "After \"many\", add -s: many friends. Small letter in the middle of a sentence."
+      }
+     ]
+    },
+    {
+     "h": "English　Writing",
+     "note": "Write 3 sentences (you may write more). Start each sentence with a capital letter and end it with a period (.). Use small letters in the middle of a sentence. Many things need -s (trees, friends, towns).",
+     "en": true,
+     "items": [
+      {
+       "k": "long",
+       "id": "w1",
+       "q": "Should students be allowed to bring snacks to school? Write 3 sentences: (1) your opinion (I think …), (2) \"First, …\" (reason 1), (3) \"Also, …\" (reason 2).",
+       "rows": 5,
+       "pts": 0,
+       "sample": "I think students should be allowed to bring snacks to school. First, a small snack gives us energy, so we can study well in the afternoon. Also, some students get very hungry after sports, and a snack helps them feel better.",
+       "why": "Check: 3 sentences? Opinion first, then First and Also. Small letters in the middle of a sentence, and -s for many things.",
+       "en": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "d": "2026-12-29",
+   "wd": "火",
+   "min": 25,
+   "sections": [
+    {
+     "h": "国語　｜漢字《かんじ》（来）",
+     "note": "今週の 新しい ｜漢字《かんじ》は 1日 1字です。そのぶん、1年生・2年生の 字の ふくしゅうを して、土曜日の「たしかめテスト」に そなえます。手本の 書き｜順《じゅん》を 見てから「なぞる → 見て書く → もう｜一度《いちど》」の ｜順《じゅん》に、ゆっくり 書きます。",
+     "items": [
+      {
+       "k": "kanji",
+       "id": "k1",
+       "ch": "来",
+       "on": "ライ",
+       "kun": "くる",
+       "st": 7,
+       "ex": [
+        [
+         "来る",
+         "くる"
+        ],
+        [
+         "来年",
+         "らいねん"
+        ]
+       ],
+       "rq": [
+        "来週",
+        "らいしゅう"
+       ],
+       "wq": [
+        "くる",
+        "来る"
+       ],
+       "tip": "7画。「来る」は ｜送《おく》りがな「る」。「木」と にて いるので、上の よこ線と 点を わすれずに。"
+      }
+     ]
+    },
+    {
+     "h": "国語　｜漢字《かんじ》の ふくしゅう（きのうの字・2年生の字）",
+     "note": "",
+     "items": [
+      {
+       "k": "ink",
+       "id": "kr1",
+       "q": "今日は 何【ようび】ですか。",
+       "h": 460,
+       "cls": "s",
+       "model": "曜日",
+       "pts": 0,
+       "why": "きのうの 字。「曜」は 左が「日」、右の 上に「ヨ」が 二つ。18画。"
+      },
+      {
+       "k": "ink",
+       "id": "kr2",
+       "q": "【でんしゃ】に のる。",
+       "h": 460,
+       "cls": "s",
+       "model": "電車",
+       "pts": 0,
+       "why": "「電」は 上が「雨」、下が「田」と しっぽ。10週目の テストでは 空らん、11週目は 書けました。"
+      },
+      {
+       "k": "ink",
+       "id": "kr3",
+       "q": "【あさひ】が のぼる。",
+       "h": 460,
+       "cls": "s",
+       "model": "朝日",
+       "pts": 0,
+       "why": "「朝」の 右は「月」、つぎの 字は「日」。「朝月」に しない。"
+      },
+      {
+       "k": "ink",
+       "id": "kr4",
+       "q": "【おとうと】と あそぶ。",
+       "h": 460,
+       "cls": "s",
+       "model": "弟",
+       "pts": 0,
+       "why": "「弓」の 形に 上の 点 2つ、さいごに 左はらい と たて線。"
+      },
+      {
+       "k": "ink",
+       "id": "kr5",
+       "q": "楽しいと【おもう】。",
+       "h": 460,
+       "cls": "s",
+       "model": "思う",
+       "pts": 0,
+       "why": "上は「田」、下は「心」。「心」を わすれずに。｜送《おく》りがな「う」。"
+      }
+     ]
+    },
+    {
+     "h": "国語　読み（2年生の字）",
+     "note": "声に 出して 読んでから 書きます。",
+     "items": [
+      {
+       "k": "fill",
+       "id": "y1",
+       "tpl": "【来週】　{}",
+       "b": [
+        {
+         "a": [
+          "らいしゅう"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「来（ライ）」＋「週（シュウ）」。今週の つぎの 週。"
+      },
+      {
+       "k": "fill",
+       "id": "y2",
+       "tpl": "【天才】　{}",
+       "b": [
+        {
+         "a": [
+          "てんさい"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「天（テン）」＋「才（サイ）」。"
+      },
+      {
+       "k": "fill",
+       "id": "y3",
+       "tpl": "【会場】　{}",
+       "b": [
+        {
+         "a": [
+          "かいじょう"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「会（カイ）」＋「場（ジョウ）」。「じょう」と にごります。"
+      }
+     ]
+    },
+    {
+     "h": "国語　ことば（お話の ｜場面《ばめん》：いつ・どこ・だれ）",
+     "note": "お話を 読む ときは、はじめに「いつ」「どこで」「だれが」を さがします。これを「｜場面《ばめん》」と いいます。\n｜例《れい》：「夏休みの ある 朝、ゆいは 川原で 弟と 石を ひろって いました。」→ いつ＝夏休みの ある 朝、どこ＝川原、だれ＝ゆいと 弟",
+     "items": [
+      {
+       "k": "choice",
+       "id": "bm1",
+       "q": "「冬休みの ある 夕方、ぼくは 公園で 友だちと なわとびを した。」――「いつ」は どれですか。",
+       "opts": [
+        "冬休みの ある 夕方",
+        "公園",
+        "友だち"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "「いつ」は 時を あらわす ことば。「公園」は どこ、「友だち」は だれ です。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "choice",
+       "id": "bm2",
+       "q": "「雨の 日の 朝、けんは 自分の へやで 本を 読んで いた。」――「どこ」は どれですか。",
+       "opts": [
+        "雨の 日の 朝",
+        "自分の へや",
+        "本"
+       ],
+       "a": "イ",
+       "pts": 0,
+       "why": "「どこ」は ｜場所《ばしょ》。「〜で」の 前に よく 出て きます（へやで）。",
+       "lab": "アイウ"
+      }
+     ]
+    },
+    {
+     "h": "国語　読んで答える（｜場面《ばめん》と ｜気持《きも》ちの わけ）",
+     "note": "まず「いつ・どこ・だれ」を たしかめて から、｜気持《きも》ちの わけを さがします。わけは「〜から。」で 書きます。",
+     "passage": [
+      "夏休みの ある 朝、ゆいは 弟の けいと 川原で 石を ひろって いました。けいは 小さな 石を ならべて、「見て、魚の 形！」と 見せました。ゆいは「上手だね。」と 言って、自分も 丸い 石を さがしはじめました。しばらく すると、空が ｜暗《くら》く なり、遠くで かみなりが 鳴りました。ゆいも こわく なりましたが、けいの 手を しっかり にぎって、「だいじょうぶ。すぐ 帰ろう。」と 言いました。二人が 家に つくと、大つぶの 雨が ふりだしました。けいは「お姉ちゃん、ありがとう。」と 言いました。ゆいは、少し 自分が 大人に なった ように ｜感《かん》じました。"
+     ],
+     "items": [
+      {
+       "k": "choice",
+       "id": "dk1",
+       "q": "この お話の はじめの ｜場面《ばめん》は どこですか。",
+       "opts": [
+        "川原",
+        "公園",
+        "海"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "1つ目の文に「川原で 石を ひろって いました」と あります。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "long",
+       "id": "dk2",
+       "q": "けいが「お姉ちゃん、ありがとう。」と 言ったのは、なぜですか。「〜から。」で 書きましょう。",
+       "rows": 2,
+       "pts": 0,
+       "model": "かみなりが 鳴った とき、お姉ちゃんが 手を にぎって、雨が ふる 前に 家へ つれて 帰って くれたから。",
+       "why": "かみなりの あと「けいの 手を しっかり にぎって」「すぐ 帰ろう。」と 言い、雨の 前に 家に ついた ことが 書いて あります。"
+      },
+      {
+       "k": "long",
+       "id": "dk3",
+       "q": "ゆいが、少し 自分が 大人に なった ように ｜感《かん》じたのは、なぜですか。",
+       "rows": 2,
+       "pts": 0,
+       "model": "自分も こわかったのに、弟の 手を にぎって、家まで つれて 帰る ことが できたから。",
+       "why": "「ゆいも こわく なりましたが」と あります。こわいのに 弟を まもれた ことが、大人に なった ように ｜感《かん》じた わけです。"
+      }
+     ]
+    },
+    {
+     "h": "算数　先週のふくしゅう（｜折《お》れ線グラフの ちがい）",
+     "note": "先週の ｜宿題《しゅくだい》で「9時と 13時の ちがい」の 答えが 22 と 読める ところが ありました（答えは 12）。\nちがいは「大きい ほう － 小さい ほう」。目もりを 読んだら、ひき算を ｜式《しき》に 書きます。数字の 1 は まっすぐ 1本で 書きます。",
+     "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1000\" height=\"620\" viewBox=\"0 0 1000 620\"><rect width=\"1000\" height=\"620\" fill=\"#fff\"/><text x=\"500.0\" y=\"45.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">ある町の 気おん</text><line x1=\"110.0\" y1=\"530.0\" x2=\"960.0\" y2=\"530.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"96.0\" y=\"540.0\" font-size=\"28\" text-anchor=\"end\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">0</text><line x1=\"110.0\" y1=\"499.3\" x2=\"960.0\" y2=\"499.3\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"110.0\" y1=\"468.7\" x2=\"960.0\" y2=\"468.7\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"96.0\" y=\"478.7\" font-size=\"28\" text-anchor=\"end\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">4</text><line x1=\"110.0\" y1=\"438.0\" x2=\"960.0\" y2=\"438.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"110.0\" y1=\"407.3\" x2=\"960.0\" y2=\"407.3\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"96.0\" y=\"417.3\" font-size=\"28\" text-anchor=\"end\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">8</text><line x1=\"110.0\" y1=\"376.7\" x2=\"960.0\" y2=\"376.7\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"110.0\" y1=\"346.0\" x2=\"960.0\" y2=\"346.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"96.0\" y=\"356.0\" font-size=\"28\" text-anchor=\"end\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">12</text><line x1=\"110.0\" y1=\"315.3\" x2=\"960.0\" y2=\"315.3\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"110.0\" y1=\"284.7\" x2=\"960.0\" y2=\"284.7\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"96.0\" y=\"294.7\" font-size=\"28\" text-anchor=\"end\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">16</text><line x1=\"110.0\" y1=\"254.0\" x2=\"960.0\" y2=\"254.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"110.0\" y1=\"223.3\" x2=\"960.0\" y2=\"223.3\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"96.0\" y=\"233.3\" font-size=\"28\" text-anchor=\"end\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">20</text><line x1=\"110.0\" y1=\"192.7\" x2=\"960.0\" y2=\"192.7\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"110.0\" y1=\"162.0\" x2=\"960.0\" y2=\"162.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"96.0\" y=\"172.0\" font-size=\"28\" text-anchor=\"end\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">24</text><line x1=\"110.0\" y1=\"131.3\" x2=\"960.0\" y2=\"131.3\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"110.0\" y1=\"100.7\" x2=\"960.0\" y2=\"100.7\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"96.0\" y=\"110.7\" font-size=\"28\" text-anchor=\"end\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">28</text><line x1=\"110.0\" y1=\"70.0\" x2=\"960.0\" y2=\"70.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"180.8\" y1=\"70.0\" x2=\"180.8\" y2=\"530.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"180.8\" y=\"570.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">1</text><line x1=\"322.5\" y1=\"70.0\" x2=\"322.5\" y2=\"530.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"322.5\" y=\"570.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">2</text><line x1=\"464.2\" y1=\"70.0\" x2=\"464.2\" y2=\"530.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"464.2\" y=\"570.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">3</text><line x1=\"605.8\" y1=\"70.0\" x2=\"605.8\" y2=\"530.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"605.8\" y=\"570.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">4</text><line x1=\"747.5\" y1=\"70.0\" x2=\"747.5\" y2=\"530.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"747.5\" y=\"570.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">5</text><line x1=\"889.2\" y1=\"70.0\" x2=\"889.2\" y2=\"530.0\" stroke=\"#c9d4e6\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"889.2\" y=\"570.0\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">6</text><line x1=\"110.0\" y1=\"60.0\" x2=\"110.0\" y2=\"530.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"110.0\" y1=\"530.0\" x2=\"970.0\" y2=\"530.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"96.0\" y=\"54.0\" font-size=\"26\" text-anchor=\"end\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">（度）</text><text x=\"960.0\" y=\"608.0\" font-size=\"26\" text-anchor=\"end\" fill=\"#2f3d5c\" font-weight=\"normal\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">（月）</text><polyline points=\"180.8,438.0 322.5,407.3 464.2,346.0 605.8,254.0 747.5,192.7 889.2,131.3\" fill=\"none\" stroke=\"#4a6fa5\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"180.8\" cy=\"438.0\" r=\"7\" fill=\"#4a6fa5\"/><circle cx=\"322.5\" cy=\"407.3\" r=\"7\" fill=\"#4a6fa5\"/><circle cx=\"464.2\" cy=\"346.0\" r=\"7\" fill=\"#4a6fa5\"/><circle cx=\"605.8\" cy=\"254.0\" r=\"7\" fill=\"#4a6fa5\"/><circle cx=\"747.5\" cy=\"192.7\" r=\"7\" fill=\"#4a6fa5\"/><circle cx=\"889.2\" cy=\"131.3\" r=\"7\" fill=\"#4a6fa5\"/></svg>",
+     "figAlt": "ある町の 1月から 6月の 気温の 折れ線グラフ",
+     "items": [
+      {
+       "k": "fill",
+       "id": "pg1",
+       "tpl": "1月と 6月の ｜気温《きおん》の ちがいは {} ｜度《ど》",
+       "b": [
+        {
+         "a": [
+          "20"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "1月は 6｜度《ど》、6月は 26｜度《ど》。26 － 6 ＝ 20｜度《ど》。"
+      },
+      {
+       "k": "choice",
+       "id": "pg2",
+       "q": "｜気温《きおん》の 上がり方が いちばん 大きいのは、何月から 何月の 間ですか。",
+       "opts": [
+        "2月から 3月",
+        "3月から 4月",
+        "5月から 6月"
+       ],
+       "a": "イ",
+       "pts": 0,
+       "why": "線が いちばん ｜急《きゅう》な ところ。3月 12｜度《ど》 → 4月 18｜度《ど》で 6｜度《ど》 上がりました（2→3月、5→6月は 4｜度《ど》）。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "ink",
+       "id": "pgsc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "算数　小数 × ｜整数《せいすう》（｜筆算《ひっさん》）",
+     "note": "｜筆算《ひっさん》は、数を 右に そろえて 書きます（小数点は そろえない）。｜整数《せいすう》と 同じように 計算して、かけられる数の 小数点の 下の けた数だけ、答えに 小数点を うちます。\n｜例《れい》：2.35 × 4 → 235 × 4 ＝ 940 → 小数点の 下は 2けた → 9.40 → 9.4",
+     "items": [
+      {
+       "k": "fill",
+       "id": "x1",
+       "tpl": "2.35 × 4 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "9.4"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "235 × 4 ＝ 940 → 9.40 → さいごの 0を ｜消《け》して 9.4。"
+      },
+      {
+       "k": "fill",
+       "id": "x2",
+       "tpl": "0.25 × 8 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "2"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "25 × 8 ＝ 200 → 2.00 → 2。"
+      },
+      {
+       "k": "fill",
+       "id": "x3",
+       "tpl": "1.06 × 5 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "5.3"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "106 × 5 ＝ 530 → 5.30 → 5.3。"
+      },
+      {
+       "k": "fill",
+       "id": "x4",
+       "tpl": "3.14 × 3 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "9.42"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "314 × 3 ＝ 942 → 9.42。"
+      },
+      {
+       "k": "fill",
+       "id": "x5",
+       "tpl": "1.8 × 23 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "41.4"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "18 × 23 ＝ 414 → 41.4。2けたの 数を かける ときも、小数点の 下の けた数は かけられる数で きまります。"
+      },
+      {
+       "k": "fill",
+       "id": "x6",
+       "tpl": "0.75 × 12 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "9"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "75 × 12 ＝ 900 → 9.00 → 9。"
+      },
+      {
+       "k": "ink",
+       "id": "xsc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "算数　｜文章題《ぶんしょうだい》（小数 × ｜整数《せいすう》・がい数）",
+     "note": "｜式《しき》が 2つ いる ｜問題《もんだい》は、① 何を 先に 出すか ② つぎに 何を するか を 書いてから 計算します。\n｜例《れい》：1本 0.6 L が 7本 → 0.6 × 7",
+     "items": [
+      {
+       "k": "fill",
+       "id": "m1",
+       "tpl": "答え {} L",
+       "b": [
+        {
+         "a": [
+          "4.2"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "1本分 × 本数。6 × 7 ＝ 42 → 4.2 L。",
+       "q": "1本 0.6 L の ジュースが 7本 あります。ジュースは ぜんぶで 何 L ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "0.6 × 7 ＝ 4.2",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m2",
+       "tpl": "答え {} kg",
+       "b": [
+        {
+         "a": [
+          "10"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "125 × 8 ＝ 1000 → 10.00 → 10 kg。",
+       "q": "1 m の ｜重《おも》さが 1.25 kg の ぼうが あります。この ぼう 8 m の ｜重《おも》さは 何 kg ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "1.25 × 8 ＝ 10",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m3",
+       "tpl": "答え {} kg",
+       "b": [
+        {
+         "a": [
+          "2.7"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "① りんご：0.4 × 6 ＝ 2.4 kg ② かごを たす：2.4 ＋ 0.3 ＝ 2.7 kg。",
+       "q": "1こ 0.4 kg の りんご 6こを、0.3 kg の かごに 入れました。｜全体《ぜんたい》の ｜重《おも》さは 何 kg ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "0.4 × 6 ＝ 2.4、2.4 ＋ 0.3 ＝ 2.7",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m4",
+       "tpl": "答え {} 人",
+       "b": [
+        {
+         "a": [
+          "3900"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "百の｜位《くらい》の 一つ下（十の｜位《くらい》）の 6を 見る。5 より 大きいので 切り上げ → 3900人。",
+       "q": "ある 町の 人口は 3862人です。百の｜位《くらい》までの がい数に すると、何人ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "3862 → 3900",
+        "pts": 0
+       }
+      },
+      {
+       "k": "ink",
+       "id": "msc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "English　Words",
+     "note": "vague = not clear ／ dwindle = become smaller little by little",
+     "en": true,
+     "items": [
+      {
+       "k": "choice",
+       "id": "v1",
+       "q": "His answer was so ______ that nobody understood what he meant.",
+       "opts": [
+        "vivid",
+        "durable",
+        "vague",
+        "fertile"
+       ],
+       "a": "C",
+       "pts": 0,
+       "why": "\"vague\" = not clear.",
+       "en": true
+      },
+      {
+       "k": "choice",
+       "id": "v2",
+       "q": "The number of wild tigers has ______ because their forests are disappearing.",
+       "opts": [
+        "flourished",
+        "dwindled",
+        "thrived",
+        "prospered"
+       ],
+       "a": "B",
+       "pts": 0,
+       "why": "\"dwindle\" = become smaller little by little. The other words mean \"grow well\".",
+       "en": true
+      }
+     ]
+    },
+    {
+     "h": "English　Review",
+     "note": "A word from last week.",
+     "en": true,
+     "items": [
+      {
+       "k": "choice",
+       "id": "rv1",
+       "q": "We had to ______ the picnic because of the storm.",
+       "opts": [
+        "accelerate",
+        "inhabit",
+        "exceed",
+        "postpone"
+       ],
+       "a": "D",
+       "pts": 0,
+       "why": "\"postpone\" = move something to a later time.",
+       "en": true
+      }
+     ]
+    },
+    {
+     "h": "English　Writing",
+     "note": "Write 3 sentences (you may write more). Start each sentence with a capital letter and end it with a period (.). Use small letters in the middle of a sentence. Many things need -s (trees, friends, towns).",
+     "en": true,
+     "items": [
+      {
+       "k": "long",
+       "id": "w1",
+       "q": "Is it better to visit a zoo or an aquarium? Write 3 sentences: (1) your opinion (I think …), (2) \"First, …\" (reason 1), (3) \"Also, …\" (reason 2).",
+       "rows": 5,
+       "pts": 0,
+       "sample": "I think it is better to visit an aquarium. First, we can see many kinds of fish that we cannot see in rivers. Also, it is cool inside, so it is nice on a hot day.",
+       "why": "Check: 3 sentences? Opinion first, then First and Also. Small letters in the middle of a sentence, and -s for many things.",
+       "en": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "wd": "水",
+   "min": 25,
+   "sections": [
+    {
+     "h": "国語　｜漢字《かんじ》（里）",
+     "note": "今週の 新しい ｜漢字《かんじ》は 1日 1字です。そのぶん、1年生・2年生の 字の ふくしゅうを して、土曜日の「たしかめテスト」に そなえます。手本の 書き｜順《じゅん》を 見てから「なぞる → 見て書く → もう｜一度《いちど》」の ｜順《じゅん》に、ゆっくり 書きます。",
+     "items": [
+      {
+       "k": "kanji",
+       "id": "k1",
+       "ch": "里",
+       "on": "リ",
+       "kun": "さと",
+       "st": 7,
+       "ex": [
+        [
+         "里",
+         "さと"
+        ],
+        [
+         "千里",
+         "せんり"
+        ]
+       ],
+       "rq": [
+        "里山",
+        "さとやま"
+       ],
+       "wq": [
+        "さと",
+        "里"
+       ],
+       "tip": "7画。上は「田」、下は「土」の 形。まん中の たて線は 上から 下まで つづけて 書きます。"
+      }
+     ]
+    },
+    {
+     "h": "国語　｜漢字《かんじ》の ふくしゅう（きのうの字・2年生の字）",
+     "note": "",
+     "items": [
+      {
+       "k": "ink",
+       "id": "kr1",
+       "q": "友だちが 家に【くる】。",
+       "h": 460,
+       "cls": "s",
+       "model": "来る",
+       "pts": 0,
+       "why": "きのうの 字。｜送《おく》りがな「る」。「木」と まちがえない。"
+      },
+      {
+       "k": "ink",
+       "id": "kr2",
+       "q": "【とけい】を 見る。",
+       "h": 460,
+       "cls": "s",
+       "model": "時計",
+       "pts": 0,
+       "why": "「時」は 左が「日」、右が「寺」。「計」は 左が「言（ごんべん）」。"
+      },
+      {
+       "k": "ink",
+       "id": "kr3",
+       "q": "【おおきい】 木。",
+       "h": 460,
+       "cls": "s",
+       "model": "大きい",
+       "pts": 0,
+       "why": "｜送《おく》りがな「きい」。「大」だけに しない。"
+      },
+      {
+       "k": "ink",
+       "id": "kr4",
+       "q": "友だちに【あう】。",
+       "h": 460,
+       "cls": "s",
+       "model": "会う",
+       "pts": 0,
+       "why": "人と 人が あう ときは「会う」。（答えが 合う の「合」と くべつ）"
+      },
+      {
+       "k": "ink",
+       "id": "kr5",
+       "q": "じゅんばんを【おしえる】。",
+       "h": 460,
+       "cls": "s",
+       "model": "教える",
+       "pts": 0,
+       "why": "｜送《おく》りがな「える」。左は「考」の 形に にて いるが、下は「子」。"
+      }
+     ]
+    },
+    {
+     "h": "国語　読み（2年生の字）",
+     "note": "声に 出して 読んでから 書きます。",
+     "items": [
+      {
+       "k": "fill",
+       "id": "y1",
+       "tpl": "【里山】　{}",
+       "b": [
+        {
+         "a": [
+          "さとやま"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「里（さと）」＋「山（やま）」。どちらも ｜訓読《くんよ》み。人の 家の 近くの 山。"
+      },
+      {
+       "k": "fill",
+       "id": "y2",
+       "tpl": "【午前】　{}",
+       "b": [
+        {
+         "a": [
+          "ごぜん"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「午（ゴ）」＋「前（ゼン）」。お昼より 前。"
+      },
+      {
+       "k": "fill",
+       "id": "y3",
+       "tpl": "【交番】　{}",
+       "b": [
+        {
+         "a": [
+          "こうばん"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「交（コウ）」＋「番（バン）」。おまわりさんの いる ところ。"
+      }
+     ]
+    },
+    {
+     "h": "国語　ことば（｜気持《きも》ちを あらわす ことば）",
+     "note": "｜気持《きも》ちを あらわす ことばを たくさん 知って いると、｜気持《きも》ちの ｜記述《きじゅつ》が 書きやすく なります。\n｜例《れい》：うれしい・楽しい・くやしい・かなしい・こわい・しんぱい・ほっとする（あんしんする）・どきどきする",
+     "items": [
+      {
+       "k": "choice",
+       "id": "km1",
+       "q": "ずっと さがして いた かぎが 見つかって、（　　）した。",
+       "opts": [
+        "ほっと",
+        "いらいら",
+        "がっかり"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "こまって いた ことが なくなって あんしんした ＝「ほっとした」。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "choice",
+       "id": "km2",
+       "q": "かけっこで、あと 少しの ところで ぬかれて、（　　）。",
+       "opts": [
+        "うれしかった",
+        "くやしかった",
+        "ほっとした"
+       ],
+       "a": "イ",
+       "pts": 0,
+       "why": "がんばったのに まけた ときの ｜気持《きも》ちは「くやしい」。",
+       "lab": "アイウ"
+      }
+     ]
+    },
+    {
+     "h": "国語　読んで答える（｜説明文《せつめいぶん》：何のため・なぜ）",
+     "note": "「何のため」と 聞かれたら「〜ため。」、「なぜ」と 聞かれたら「〜から。」で 答えます。答えは ｜文章《ぶんしょう》の 中の ことばを つかって 書きます。",
+     "passage": [
+      "ペンギンは 鳥の なかまですが、空を とぶ ことは できません。そのかわり、海の 中を とても ｜速《はや》く およぎます。つばさは、水の 中で ｜進《すす》む ための ひれの ように なって います。",
+      "また、ペンギンの 体は、せなかが 黒く、おなかが 白く なって います。これには わけが あります。上から 見ると、黒い せなかは ｜暗《くら》い 海の 色に まぎれます。下から 見ると、白い おなかは 明るい 空の 光に まぎれます。こうして、ペンギンは てきに 見つかりにくく なって いるのです。"
+     ],
+     "items": [
+      {
+       "k": "choice",
+       "id": "dk1",
+       "q": "ペンギンの つばさは、何の ために ありますか。",
+       "opts": [
+        "水の 中で 進む ため",
+        "空を とぶ ため",
+        "体を あたためる ため"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "1だんらくの 3つ目の文に「つばさは、水の 中で ｜進《すす》む ための ひれの ように なって います」と あります。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "long",
+       "id": "dk2",
+       "q": "下から 見た とき、ペンギンが てきに 見つかりにくいのは なぜですか。「〜から。」で 書きましょう。",
+       "rows": 2,
+       "pts": 0,
+       "model": "白い おなかが、明るい 空の 光に まぎれるから。",
+       "why": "2だんらくに「下から 見ると、白い おなかは 明るい 空の 光に まぎれます」と あります。文の ことばを つかって「〜から。」で まとめます。"
+      }
+     ]
+    },
+    {
+     "h": "算数　｜垂直《すいちょく》と ｜平行《へいこう》（新しい ｜学習《がくしゅう》）",
+     "note": "2本の 直線が 直角（90｜度《ど》）に まじわる とき、2本の 直線は「｜垂直《すいちょく》」と いいます。\n1本の 直線に ｜垂直《すいちょく》な 2本の 直線は「｜平行《へいこう》」と いいます。｜平行《へいこう》な 直線は、どこまで のばしても まじわらず、はばは どこも 同じです。\n｜例《れい》：ノートの よこの 線どうしは ｜平行《へいこう》。ノートの たての へりと よこの 線は ｜垂直《すいちょく》。\nまじわって いなくても、のばすと 直角に まじわる 直線どうしも ｜垂直《すいちょく》です。",
+     "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1000\" height=\"460\" viewBox=\"0 0 1000 460\"><rect width=\"1000\" height=\"460\" fill=\"#fff\"/><line x1=\"80.0\" y1=\"90.0\" x2=\"440.0\" y2=\"90.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"230.0\" x2=\"440.0\" y2=\"230.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"620.0\" y1=\"50.0\" x2=\"620.0\" y2=\"410.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"720.0\" y1=\"400.0\" x2=\"940.0\" y2=\"110.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"360.0\" x2=\"430.0\" y2=\"420.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"50.0\" y=\"100.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">あ</text><text x=\"50.0\" y=\"240.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">い</text><text x=\"620.0\" y=\"450.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">う</text><text x=\"960.0\" y=\"110.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">え</text><text x=\"60.0\" y=\"375.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">お</text></svg>",
+     "figAlt": "あ・い・う・え・お の 5本の 直線",
+     "items": [
+      {
+       "k": "choice",
+       "id": "p1",
+       "q": "直線あと ｜平行《へいこう》な 直線は どれですか。",
+       "opts": [
+        "直線い",
+        "直線う",
+        "直線え"
+       ],
+       "a": "A",
+       "pts": 0,
+       "why": "あ と い は どちらも ｜横向《よこむき》きで、はばが どこも 同じ。どこまで のばしても まじわりません。"
+      },
+      {
+       "k": "choice",
+       "id": "p2",
+       "q": "直線あと ｜垂直《すいちょく》な 直線は どれですか。",
+       "opts": [
+        "直線い",
+        "直線う",
+        "直線お"
+       ],
+       "a": "B",
+       "pts": 0,
+       "why": "う は たての 直線。あを のばすと、う と 直角（90｜度《ど》）に まじわります。"
+      },
+      {
+       "k": "fill",
+       "id": "p3",
+       "tpl": "｜垂直《すいちょく》な 2本の 直線が まじわって できる 角は {} ｜度《ど》",
+       "b": [
+        {
+         "a": [
+          "90"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "｜垂直《すいちょく》 ＝ 直角に まじわる こと。直角は 90｜度《ど》。"
+      },
+      {
+       "k": "choice",
+       "id": "p4",
+       "q": "｜平行《へいこう》な 2本の 直線の はばは、どう なって いますか。",
+       "opts": [
+        "どこも 同じ",
+        "右へ 行くほど 広い",
+        "左へ 行くほど せまい"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "｜平行《へいこう》な 直線の はばは どこで はかっても 同じです。だから まじわりません。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "choice",
+       "id": "p5",
+       "q": "長方形の となりあう 2つの ｜辺《へん》は、どう なって いますか。",
+       "opts": [
+        "垂直",
+        "平行",
+        "どちらでもない"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "長方形の かどは 直角。となりあう ｜辺《へん》は 直角に まじわるので ｜垂直《すいちょく》。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "choice",
+       "id": "p6",
+       "q": "長方形の むかいあう 2つの ｜辺《へん》は、どう なって いますか。",
+       "opts": [
+        "垂直",
+        "平行",
+        "どちらでもない"
+       ],
+       "a": "イ",
+       "pts": 0,
+       "why": "むかいあう ｜辺《へん》は、はばが どこも 同じで まじわらないので ｜平行《へいこう》。",
+       "lab": "アイウ"
+      }
+     ]
+    },
+    {
+     "h": "算数　小数 × ｜整数《せいすう》（ふくしゅう）",
+     "note": "｜整数《せいすう》と 同じように 計算して、さいごに 小数点を うちます。さいごの 0 は ｜消《け》します。",
+     "items": [
+      {
+       "k": "fill",
+       "id": "x1",
+       "tpl": "0.9 × 7 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "6.3"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "9 × 7 ＝ 63 → 6.3。"
+      },
+      {
+       "k": "fill",
+       "id": "x2",
+       "tpl": "4.6 × 5 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "23"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "46 × 5 ＝ 230 → 23.0 → 23。"
+      },
+      {
+       "k": "fill",
+       "id": "x3",
+       "tpl": "2.08 × 6 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "12.48"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "208 × 6 ＝ 1248 → 小数点の 下 2けた → 12.48。"
+      },
+      {
+       "k": "fill",
+       "id": "x4",
+       "tpl": "1.5 × 14 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "21"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "15 × 14 ＝ 210 → 21.0 → 21。"
+      },
+      {
+       "k": "ink",
+       "id": "xsc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "算数　｜文章題《ぶんしょうだい》（0の かけ算・｜植木《うえき》算・｜変《か》わり方・小数）",
+     "note": "｜式《しき》が 2つ いる ｜問題《もんだい》は、① 何を 先に 出すか ② つぎに 何を するか を 書いてから 計算します。\n｜例《れい》：池の まわりに 木を うえる → 木の 数 ＝ 間の 数",
+     "items": [
+      {
+       "k": "fill",
+       "id": "m1",
+       "tpl": "答え {} 円",
+       "b": [
+        {
+         "a": [
+          "12000"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "3 × 4 ＝ 12。とった 0は 3つ（30 の 0 と 400 の 0 2つ）→ 12000円。",
+       "q": "1まい 30円の 画用紙を 400まい 買います。｜代金《だいきん》は 何円ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "30 × 400 ＝ 12000",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m2",
+       "tpl": "答え {} 本",
+       "b": [
+        {
+         "a": [
+          "10"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "池の まわりは 丸く つながって いるので、木の 数 ＝ 間の 数。80 ÷ 8 ＝ 10本。",
+       "q": "まわりの 長さが 80 m の 池の まわりに、8 m おきに 木を うえます。木は 何本 いりますか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "80 ÷ 8 ＝ 10",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m3",
+       "tpl": "答え {} 本",
+       "b": [
+        {
+         "a": [
+          "21"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "1こ ふえるごとに 2本 ふえる。3、5、7 … はじめの 1本 ＋ 2 × こ数 → 1 ＋ 2 × 10 ＝ 21本。",
+       "q": "ぼうで 正三角形を ｜横《よこ》に つなげて ならべます（1こ 3本、2こ 5本、3こ 7本）。正三角形を 10こ つくるには、ぼうは 何本 いりますか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "1 ＋ 2 × 10 ＝ 21",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m4",
+       "tpl": "答え {} kg",
+       "b": [
+        {
+         "a": [
+          "4.35"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "小数点を そろえて 2.75 ＋ 1.60 ＝ 4.35 kg。",
+       "q": "2.75 kg の 米と 1.6 kg の 米を あわせると、何 kg ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "2.75 ＋ 1.6 ＝ 4.35",
+        "pts": 0
+       }
+      },
+      {
+       "k": "ink",
+       "id": "msc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "English　Words",
+     "note": "keen = very interested in something ／ weary = very tired",
+     "en": true,
+     "items": [
+      {
+       "k": "choice",
+       "id": "v1",
+       "q": "Tom is ______ on science. He reads about space every night.",
+       "opts": [
+        "hostile",
+        "keen",
+        "obsolete",
+        "scarce"
+       ],
+       "a": "B",
+       "pts": 0,
+       "why": "\"keen\" = very interested.",
+       "en": true
+      },
+      {
+       "k": "choice",
+       "id": "v2",
+       "q": "After walking for six hours, the hikers were ______.",
+       "opts": [
+        "vivid",
+        "fertile",
+        "ample",
+        "weary"
+       ],
+       "a": "D",
+       "pts": 0,
+       "why": "\"weary\" = very tired.",
+       "en": true
+      }
+     ]
+    },
+    {
+     "h": "English　Reading",
+     "note": "Read the whole passage first. Then choose the main idea (what the whole passage is about).",
+     "en": true,
+     "passage": [
+      "Sea otters live in cold oceans. They like to eat clams and other shellfish, but the shells are very hard. So a sea otter floats on its back, puts a flat stone on its stomach, and hits the shell against the stone until it breaks. Some sea otters even keep a favorite stone under their arm and use it again and again. Scientists say sea otters are one of the few animals that use tools."
+     ],
+     "items": [
+      {
+       "k": "choice",
+       "id": "r1",
+       "q": "What is the main idea of this passage?",
+       "opts": [
+        "Sea otters eat only fish.",
+        "Sea otters swim in warm water.",
+        "Sea otters use stones as tools to open hard shells.",
+        "Sea otters are bigger than whales."
+       ],
+       "a": "C",
+       "pts": 0,
+       "why": "The whole passage explains how sea otters use a stone to break hard shells, and says they are animals that use tools.",
+       "en": true
+      }
+     ]
+    },
+    {
+     "h": "English　Writing",
+     "note": "Write 3 sentences (you may write more). Start each sentence with a capital letter and end it with a period (.). Use small letters in the middle of a sentence. Many things need -s (trees, friends, towns).",
+     "en": true,
+     "items": [
+      {
+       "k": "long",
+       "id": "w1",
+       "q": "Should every student learn to swim at school? Write 3 sentences: (1) your opinion (I think …), (2) \"First, …\" (reason 1), (3) \"Also, …\" (reason 2).",
+       "rows": 5,
+       "pts": 0,
+       "sample": "I think every student should learn to swim at school. First, swimming can save our lives if we fall into the water. Also, swimming is good exercise, so it makes our bodies strong.",
+       "why": "Check: 3 sentences? Opinion first, then First and Also. Small letters in the middle of a sentence, and -s for many things.",
+       "en": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "d": "2026-12-31",
+   "wd": "木",
+   "min": 25,
+   "sections": [
+    {
+     "h": "国語　｜漢字《かんじ》（理）",
+     "note": "今週の 新しい ｜漢字《かんじ》は 1日 1字です。そのぶん、1年生・2年生の 字の ふくしゅうを して、土曜日の「たしかめテスト」に そなえます。手本の 書き｜順《じゅん》を 見てから「なぞる → 見て書く → もう｜一度《いちど》」の ｜順《じゅん》に、ゆっくり 書きます。",
+     "items": [
+      {
+       "k": "kanji",
+       "id": "k1",
+       "ch": "理",
+       "on": "リ",
+       "kun": "",
+       "st": 11,
+       "ex": [
+        [
+         "理科",
+         "りか"
+        ],
+        [
+         "地理",
+         "ちり"
+        ]
+       ],
+       "rq": [
+        "理科",
+        "りか"
+       ],
+       "wq": [
+        "りか",
+        "理科"
+       ],
+       "tip": "11画。左は「王」の 形（たまへん。さいごの よこ線は 右上へ はねるように）、右は きのうの「里」。"
+      }
+     ]
+    },
+    {
+     "h": "国語　｜漢字《かんじ》の ふくしゅう（きのうの字・2年生の字）",
+     "note": "",
+     "items": [
+      {
+       "k": "ink",
+       "id": "kr1",
+       "q": "山の ふもとの【さと】。",
+       "h": 460,
+       "cls": "s",
+       "model": "里",
+       "pts": 0,
+       "why": "きのうの 字。「田」の 下に「土」の 形。7画。"
+      },
+      {
+       "k": "ink",
+       "id": "kr2",
+       "q": "風が【つよい】。",
+       "h": 460,
+       "cls": "s",
+       "model": "強い",
+       "pts": 0,
+       "why": "左は「弓」。｜送《おく》りがな「い」。"
+      },
+      {
+       "k": "ink",
+       "id": "kr3",
+       "q": "家に【かえる】。",
+       "h": 460,
+       "cls": "s",
+       "model": "帰る",
+       "pts": 0,
+       "why": "｜送《おく》りがな「る」。左は たて線と 左はらい、右は 上に「ヨ」の 形。"
+      },
+      {
+       "k": "ink",
+       "id": "kr4",
+       "q": "先生の しつもんに【こたえる】。",
+       "h": 460,
+       "cls": "s",
+       "model": "答える",
+       "pts": 0,
+       "why": "上は たけかんむり。｜送《おく》りがな「える」。"
+      },
+      {
+       "k": "ink",
+       "id": "kr5",
+       "q": "【おなじ】 色。",
+       "h": 460,
+       "cls": "s",
+       "model": "同じ",
+       "pts": 0,
+       "why": "外がわを 先に 書き、中に「一」と「口」。｜送《おく》りがな「じ」。"
+      }
+     ]
+    },
+    {
+     "h": "国語　読み（2年生の字）",
+     "note": "声に 出して 読んでから 書きます。",
+     "items": [
+      {
+       "k": "fill",
+       "id": "y1",
+       "tpl": "【理科】　{}",
+       "b": [
+        {
+         "a": [
+          "りか"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「理（リ）」＋「科（カ）」。今日の 字。"
+      },
+      {
+       "k": "fill",
+       "id": "y2",
+       "tpl": "【地図】　{}",
+       "b": [
+        {
+         "a": [
+          "ちず"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「地（チ）」＋「図（ズ）」。"
+      },
+      {
+       "k": "fill",
+       "id": "y3",
+       "tpl": "【切手】　{}",
+       "b": [
+        {
+         "a": [
+          "きって"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「切（き）」＋「手（て）」。「きりて」ではなく「きって」。"
+      }
+     ]
+    },
+    {
+     "h": "国語　ことば（二つの 文を つなぐ ことば）",
+     "note": "二つの 文を つなぐ ことばで、話の すすみ方が わかります。\n・だから … 前が わけで、あとが けっか（雨が ふった。だから、かさを さした。）\n・でも／しかし … 前と あとが ｜反対《はんたい》の ようす（雨が ふった。でも、かさが なかった。）",
+     "items": [
+      {
+       "k": "choice",
+       "id": "tn1",
+       "q": "ねつが 出た。（　　）、学校を 休んだ。",
+       "opts": [
+        "だから",
+        "しかし",
+        "たとえば"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "ねつが 出た（わけ）→ 学校を 休んだ（けっか）。わけと けっかを つなぐのは「だから」。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "choice",
+       "id": "tn2",
+       "q": "ぼくは いっしょうけんめい 走った。（　　）、バスに まにあわなかった。",
+       "opts": [
+        "だから",
+        "でも",
+        "それから"
+       ],
+       "a": "イ",
+       "pts": 0,
+       "why": "走った のに まにあわなかった。思って いたのと ｜反対《はんたい》の けっかなので「でも」。",
+       "lab": "アイウ"
+      }
+     ]
+    },
+    {
+     "h": "国語　読んで答える（｜気持《きも》ちと 何のため）",
+     "note": "｜気持《きも》ちは、その 人が した ことや からだの ようすから わかる ことが あります。\n｜例《れい》：「むねが ちくっと いたく なった」→ わるかったな、と 思う ｜気持《きも》ち\n「何のため」には「〜ため。」で 答えます。",
+     "passage": [
+      "ひなたの クラスでは、花だんの 水やりを 当番で して います。ある 日、ひなたは 当番を わすれて、外で ｜遊《あそ》んで しまいました。つぎの 日、花だんの 花は 少し しおれて いました。ひなたは むねが ちくっと いたく なりました。そこで、ひなたは 先生に「わすれて ごめんなさい。」と 言い、ノートに「水やり」と 大きく 書きました。それから 一週間、ひなたは 一日も わすれずに 水を やりました。花は また 元気に さきました。"
+     ],
+     "items": [
+      {
+       "k": "choice",
+       "id": "dk1",
+       "q": "しおれた 花を 見て、ひなたは どんな ｜気持《きも》ちに なりましたか。",
+       "opts": [
+        "わるい ことを したなと 思った",
+        "うれしかった",
+        "おこった"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "「むねが ちくっと いたく なりました」。そのあと「ごめんなさい。」と あやまって いるので、わるかったと 思って いる ことが わかります。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "long",
+       "id": "dk2",
+       "q": "ひなたが ノートに「水やり」と 大きく 書いたのは、何の ためですか。「〜ため。」で 書きましょう。",
+       "rows": 2,
+       "pts": 0,
+       "model": "水やりを もう わすれない ように する ため。",
+       "why": "当番を わすれて 花が しおれたので、つぎは わすれない ように 書いたのです。そのあと「一日も わすれずに 水を やりました」と あります。"
+      }
+     ]
+    },
+    {
+     "h": "算数　｜平行《へいこう》な 直線を かく",
+     "note": "｜方眼《ほうがん》の ますを 数えて かきます。\n直線が「右へ 3ます、上へ 3ます」 ｜進《すす》んで いたら、｜平行《へいこう》な 直線も「右へ 3ます、上へ 3ます」 ｜進《すす》むように かきます。",
+     "items": [
+      {
+       "k": "ink",
+       "id": "pd1",
+       "q": "点アを 通って、かいて ある 直線に ｜平行《へいこう》な 直線を 1本 かきましょう。",
+       "h": 460,
+       "pts": 0,
+       "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1000\" height=\"460\" viewBox=\"0 0 1000 460\"><rect width=\"1000\" height=\"460\" fill=\"#fff\"/><line x1=\"20.0\" y1=\"30.0\" x2=\"20.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"30.0\" x2=\"100.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"30.0\" x2=\"180.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"260.0\" y1=\"30.0\" x2=\"260.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"340.0\" y1=\"30.0\" x2=\"340.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"420.0\" y1=\"30.0\" x2=\"420.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"500.0\" y1=\"30.0\" x2=\"500.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"580.0\" y1=\"30.0\" x2=\"580.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"660.0\" y1=\"30.0\" x2=\"660.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"740.0\" y1=\"30.0\" x2=\"740.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"820.0\" y1=\"30.0\" x2=\"820.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"900.0\" y1=\"30.0\" x2=\"900.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"980.0\" y1=\"30.0\" x2=\"980.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"30.0\" x2=\"980.0\" y2=\"30.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"110.0\" x2=\"980.0\" y2=\"110.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"190.0\" x2=\"980.0\" y2=\"190.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"270.0\" x2=\"980.0\" y2=\"270.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"350.0\" x2=\"980.0\" y2=\"350.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"430.0\" x2=\"980.0\" y2=\"430.0\" stroke=\"#c9d4e6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"350.0\" x2=\"340.0\" y2=\"110.0\" stroke=\"#4a6fa5\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"580\" cy=\"350\" r=\"9\" fill=\"#4a6fa5\"/><text x=\"610.0\" y=\"336.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">ア</text></svg>",
+       "model": "点アから 右へ 3ます・上へ 3ます の 点まで 線を 引く",
+       "why": "かいて ある 直線は、左下から 右へ 3ます、上へ 3ます ｜進《すす》んで います。点アからも 同じように 右へ 3ます・上へ 3ます ｜進《すす》んだ 点と つなぐと、はばが どこも 同じ（｜平行《へいこう》）に なります。"
+      },
+      {
+       "k": "fill",
+       "id": "pd2",
+       "tpl": "｜平行《へいこう》な 2本の 直線の はばが ある ところで 3 cm なら、ほかの ところの はばは {} cm",
+       "b": [
+        {
+         "a": [
+          "3"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "｜平行《へいこう》な 直線の はばは どこも 同じなので 3 cm。"
+      }
+     ]
+    },
+    {
+     "h": "算数　4年生の まとめ（たしかめテストに そなえて）",
+     "note": "土曜日の テストは、4年生で ｜習《なら》った ことの たしかめです。わり算の ｜筆算《ひっさん》は「たてる → かける → ひく → おろす」。｜商《しょう》に 0 が たつ ことも あります。",
+     "items": [
+      {
+       "k": "fill",
+       "id": "r1",
+       "tpl": "744 ÷ 6 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "124"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "7 ÷ 6 ＝ 1 あまり 1 → 14 ÷ 6 ＝ 2 あまり 2 → 24 ÷ 6 ＝ 4。124。"
+      },
+      {
+       "k": "fill",
+       "id": "r2",
+       "tpl": "918 ÷ 9 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "102"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "9 ÷ 9 ＝ 1 → 1 は 9 で われないので ｜商《しょう》に 0 → 18 ÷ 9 ＝ 2。102。"
+      },
+      {
+       "k": "fill",
+       "id": "r3",
+       "tpl": "96 ÷ 24 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "4"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "24 × 4 ＝ 96。｜商《しょう》の 見当：90 ÷ 20 → 4 ぐらい。"
+      },
+      {
+       "k": "fill",
+       "id": "r4",
+       "tpl": "3.2 － 1.75 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "1.45"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "3.20 － 1.75 ＝ 1.45。ない ｜位《くらい》には 0 を 書いて そろえます。"
+      },
+      {
+       "k": "fill",
+       "id": "r5",
+       "tpl": "38472 を 千の｜位《くらい》までの がい数に すると {}",
+       "b": [
+        {
+         "a": [
+          "38000"
+         ],
+         "w": 8,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "千の｜位《くらい》の 一つ下（百の｜位《くらい》）の 4 を 見る。5 より 小さいので 切り｜捨《す》て → 38000。"
+      },
+      {
+       "k": "ink",
+       "id": "rsc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "算数　｜文章題《ぶんしょうだい》（小数 × ｜整数《せいすう》・｜面積《めんせき》・おつり・あまり）",
+     "note": "｜式《しき》が 2つ いる ｜問題《もんだい》は、① 何を 先に 出すか ② つぎに 何を するか を 書いてから 計算します。\n｜例《れい》：あまりの ある わり算は「1人 □まいで、□まい あまる」と 答えます。",
+     "items": [
+      {
+       "k": "fill",
+       "id": "m1",
+       "tpl": "答え {} km",
+       "b": [
+        {
+         "a": [
+          "11.2"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "8 × 14 ＝ 112 → 11.2 km。",
+       "q": "毎日 0.8 km ずつ 走ります。14日間では 何 km 走りますか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "0.8 × 14 ＝ 11.2",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m2",
+       "tpl": "答え {} a",
+       "b": [
+        {
+         "a": [
+          "10"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "｜面積《めんせき》は 20 × 50 ＝ 1000 m²。1 a ＝ 100 m²（10 m × 10 m）なので、1000 ÷ 100 ＝ 10 a。",
+       "q": "たて 20 m、｜横《よこ》 50 m の 長方形の ｜畑《はたけ》が あります。｜面積《めんせき》は 何 a ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "20 × 50 ＝ 1000、1000 ÷ 100 ＝ 10",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m3",
+       "tpl": "答え {} 円",
+       "b": [
+        {
+         "a": [
+          "3000"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "｜代金《だいきん》：35 × 2 ＝ 70、とった 0は 2つ → 7000円。おつり：10000 － 7000 ＝ 3000円。",
+       "q": "1こ 350円の ケーキを 20こ 買って、10000円 出しました。おつりは 何円ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "350 × 20 ＝ 7000、10000 － 7000 ＝ 3000",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m4",
+       "q": "100まいの カードを、7人で 同じ 数ずつ 分けます。1人 何まいに なって、何まい あまりますか。",
+       "tpl": "1人 {} まいで、{} まい あまる",
+       "b": [
+        {
+         "a": [
+          "14"
+         ],
+         "w": 5,
+         "t": "num"
+        },
+        {
+         "a": [
+          "2"
+         ],
+         "w": 5,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "work": {
+        "label": "｜式《しき》",
+        "model": "100 ÷ 7 ＝ 14 あまり 2",
+        "pts": 0
+       },
+       "why": "100 ÷ 7 ＝ 14 あまり 2。たしかめ：7 × 14 ＋ 2 ＝ 100。"
+      },
+      {
+       "k": "ink",
+       "id": "msc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "English　Words",
+     "note": "flaw = a small mistake or weak point ／ negligible = so small that it does not matter",
+     "en": true,
+     "items": [
+      {
+       "k": "choice",
+       "id": "v1",
+       "q": "The vase looked perfect, but there was a tiny ______ on the bottom.",
+       "opts": [
+        "flaw",
+        "surplus",
+        "consensus",
+        "precaution"
+       ],
+       "a": "A",
+       "pts": 0,
+       "why": "\"flaw\" = a small mistake or weak point.",
+       "en": true
+      },
+      {
+       "k": "choice",
+       "id": "v2",
+       "q": "The difference in price was ______, only one baht.",
+       "opts": [
+        "enormous",
+        "drastic",
+        "negligible",
+        "immense"
+       ],
+       "a": "C",
+       "pts": 0,
+       "why": "\"negligible\" = so small that it does not matter. (enormous, drastic, immense = very big)",
+       "en": true
+      }
+     ]
+    },
+    {
+     "h": "English　Review",
+     "note": "A word from last week.",
+     "en": true,
+     "items": [
+      {
+       "k": "choice",
+       "id": "rv1",
+       "q": "You can ______ honey for sugar in this cake.",
+       "opts": [
+        "prevail",
+        "substitute",
+        "recur",
+        "evacuate"
+       ],
+       "a": "B",
+       "pts": 0,
+       "why": "\"substitute\" = use one thing instead of another.",
+       "en": true
+      }
+     ]
+    },
+    {
+     "h": "English　Writing",
+     "note": "Write 3 sentences (you may write more). Start each sentence with a capital letter and end it with a period (.). Use small letters in the middle of a sentence. Many things need -s (trees, friends, towns).",
+     "en": true,
+     "items": [
+      {
+       "k": "long",
+       "id": "w1",
+       "q": "Would you like to travel to space someday? Write 3 sentences: (1) your answer (Yes, I would. / No, I would not.), (2) \"First, …\" (reason 1), (3) \"Also, …\" (reason 2).",
+       "rows": 5,
+       "pts": 0,
+       "sample": "Yes, I would like to travel to space someday. First, I want to see the Earth from space with my own eyes. Also, I could float in the spaceship, and it would be very exciting.",
+       "why": "Check: 3 sentences? Opinion first, then First and Also. Small letters in the middle of a sentence, and -s for many things.",
+       "en": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "d": "2027-01-01",
+   "wd": "金",
+   "min": 25,
+   "sections": [
+    {
+     "h": "国語　｜漢字《かんじ》（話）",
+     "note": "今週の 新しい ｜漢字《かんじ》は 1日 1字です。そのぶん、1年生・2年生の 字の ふくしゅうを して、土曜日の「たしかめテスト」に そなえます。手本の 書き｜順《じゅん》を 見てから「なぞる → 見て書く → もう｜一度《いちど》」の ｜順《じゅん》に、ゆっくり 書きます。",
+     "items": [
+      {
+       "k": "kanji",
+       "id": "k1",
+       "ch": "話",
+       "on": "ワ",
+       "kun": "はなす・はなし",
+       "st": 13,
+       "ex": [
+        [
+         "話す",
+         "はなす"
+        ],
+        [
+         "電話",
+         "でんわ"
+        ]
+       ],
+       "rq": [
+        "会話",
+        "かいわ"
+       ],
+       "wq": [
+        "はなす",
+        "話す"
+       ],
+       "tip": "13画。左は「言（ごんべん）」、右は「千」の 下に「口」。「話す」は ｜送《おく》りがな「す」、「話」1字で「はなし」。"
+      }
+     ]
+    },
+    {
+     "h": "国語　｜漢字《かんじ》の ふくしゅう（きのうの字・2年生の字）",
+     "note": "",
+     "items": [
+      {
+       "k": "ink",
+       "id": "kr1",
+       "q": "【りか】の じっけん。",
+       "h": 460,
+       "cls": "s",
+       "model": "理科",
+       "pts": 0,
+       "why": "きのうの 字。「理」は 左が「王」の 形、右が「里」。"
+      },
+      {
+       "k": "ink",
+       "id": "kr2",
+       "q": "【あたらしい】 くつ。",
+       "h": 460,
+       "cls": "s",
+       "model": "新しい",
+       "pts": 0,
+       "why": "｜送《おく》りがな「しい」。左は「立」と「木」、右は「｜斤《きん》」。"
+      },
+      {
+       "k": "ink",
+       "id": "kr3",
+       "q": "｜駅《えき》まで【とおい】。",
+       "h": 460,
+       "cls": "s",
+       "model": "遠い",
+       "pts": 0,
+       "why": "「しんにょう」は さいごに 書きます。｜送《おく》りがな「い」。"
+      },
+      {
+       "k": "ink",
+       "id": "kr4",
+       "q": "ゆっくり【あるく】。",
+       "h": 460,
+       "cls": "s",
+       "model": "歩く",
+       "pts": 0,
+       "why": "上は「止」、下は「少」に にて いるが、点は ない。｜送《おく》りがな「く」。"
+      },
+      {
+       "k": "ink",
+       "id": "kr5",
+       "q": "【ほそい】 ひも。",
+       "h": 460,
+       "cls": "s",
+       "model": "細い",
+       "pts": 0,
+       "why": "左は「糸へん」、右は「田」。｜送《おく》りがな「い」。"
+      }
+     ]
+    },
+    {
+     "h": "国語　読み（2年生の字）",
+     "note": "声に 出して 読んでから 書きます。",
+     "items": [
+      {
+       "k": "fill",
+       "id": "y1",
+       "tpl": "【会話】　{}",
+       "b": [
+        {
+         "a": [
+          "かいわ"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「会（カイ）」＋「話（ワ）」。人と 話す こと。"
+      },
+      {
+       "k": "fill",
+       "id": "y2",
+       "tpl": "【電話】　{}",
+       "b": [
+        {
+         "a": [
+          "でんわ"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「電（デン）」＋「話（ワ）」。"
+      },
+      {
+       "k": "fill",
+       "id": "y3",
+       "tpl": "【近道】　{}",
+       "b": [
+        {
+         "a": [
+          "ちかみち"
+         ],
+         "w": 8
+        }
+       ],
+       "pts": 0,
+       "why": "「近（ちか）」＋「道（みち）」。どちらも ｜訓読《くんよ》み。"
+      }
+     ]
+    },
+    {
+     "h": "国語　ことば（今週の ふくしゅう）",
+     "note": "今週 学んだ ことば（かぎ「 」、｜場面《ばめん》、｜気持《きも》ちを あらわす ことば、つなぐ ことば）の ふくしゅうです。",
+     "items": [
+      {
+       "k": "choice",
+       "id": "mt1",
+       "q": "「 」の つかい方が 正しいのは どれですか。",
+       "opts": [
+        "弟が「ぼくも 行く。」と 言った。",
+        "弟が「ぼくも 行く。と 言った。」",
+        "「弟が ぼくも 行く。」と 言った。"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "弟が 言った ことば「ぼくも 行く。」だけを「 」で かこみます。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "choice",
+       "id": "mt2",
+       "q": "｜大事《だいじ》に して いた コップを わって しまい、（　　）。",
+       "opts": [
+        "かなしかった",
+        "うれしかった",
+        "ほっとした"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "｜大事《だいじ》な ものが こわれた ときの ｜気持《きも》ちは「かなしい」。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "choice",
+       "id": "mt3",
+       "q": "雨が ふって きた。（　　）、かさを さした。",
+       "opts": [
+        "でも",
+        "だから",
+        "たとえば"
+       ],
+       "a": "イ",
+       "pts": 0,
+       "why": "雨が ふった（わけ）→ かさを さした（けっか）。「だから」。",
+       "lab": "アイウ"
+      }
+     ]
+    },
+    {
+     "h": "国語　読んで答える（自分の 考えを 書く）",
+     "note": "自分の 考えを 書く ときは、① 考え（〜と 思います）② わけ（〜からです。）の ｜順《じゅん》に 書きます。わけは ｜文章《ぶんしょう》の 中から えらんでも、自分で 考えても よいです。\n｜例《れい》：「わたしは、歩いて 行く ほうが よいと 思います。体が じょうぶに なるからです。」",
+     "passage": [
+      "学校へ 行く とき、歩いて 行く 人も いれば、バスで 行く 人も います。歩いて 行くと、体が じょうぶに なります。また、道ばたの 花や 店など、町の ようすが よく 見えます。バスで 行くと、雨の 日でも ぬれずに、早く 学校に つきます。また、｜重《おも》い にもつが ある 日も らくです。どちらにも よい ところが あります。"
+     ],
+     "items": [
+      {
+       "k": "choice",
+       "id": "dk1",
+       "q": "この ｜文章《ぶんしょう》で、バスで 行く よい ところは どれですか。",
+       "opts": [
+        "雨の 日でも ぬれずに 早く つく",
+        "体が じょうぶに なる",
+        "町の ようすが よく 見える"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "「バスで 行くと、雨の 日でも ぬれずに、早く 学校に つきます」と あります。イ と ウ は 歩いて 行く よい ところ。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "long",
+       "id": "dk2",
+       "q": "あなたは、学校へ 歩いて 行くのと バスで 行くのと、どちらが よいと 思いますか。考えと わけを 書きましょう。",
+       "rows": 3,
+       "pts": 0,
+       "sample": "わたしは、歩いて 行く ほうが よいと 思います。体が じょうぶに なるし、町の ようすも 見られるからです。",
+       "why": "① 考え（〜ほうが よいと 思います）② わけ（〜からです。）の 2つが そろって いれば よいです。どちらを えらんでも 正かいです。"
+      }
+     ]
+    },
+    {
+     "h": "算数　今週の まとめ（小数 × ｜整数《せいすう》・｜垂直《すいちょく》と ｜平行《へいこう》）",
+     "note": "今週 学んだ ことの まとめです。c5 は 下の 図を 見て 答えます。",
+     "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1000\" height=\"460\" viewBox=\"0 0 1000 460\"><rect width=\"1000\" height=\"460\" fill=\"#fff\"/><line x1=\"150.0\" y1=\"230.0\" x2=\"450.0\" y2=\"230.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"300.0\" y1=\"60.0\" x2=\"300.0\" y2=\"400.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"580.0\" y1=\"380.0\" x2=\"900.0\" y2=\"80.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"560.0\" y1=\"180.0\" x2=\"940.0\" y2=\"300.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"300.0\" y=\"445.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">か</text><text x=\"740.0\" y=\"445.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">き</text></svg>",
+     "figAlt": "か：直角に まじわる 2本の 直線、き：ななめに まじわる 2本の 直線",
+     "items": [
+      {
+       "k": "fill",
+       "id": "c1",
+       "tpl": "0.6 × 9 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "5.4"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "6 × 9 ＝ 54 → 5.4。"
+      },
+      {
+       "k": "fill",
+       "id": "c2",
+       "tpl": "2.4 × 5 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "12"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "24 × 5 ＝ 120 → 12.0 → 12。"
+      },
+      {
+       "k": "fill",
+       "id": "c3",
+       "tpl": "1.25 × 4 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "5"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "125 × 4 ＝ 500 → 5.00 → 5。"
+      },
+      {
+       "k": "fill",
+       "id": "c4",
+       "tpl": "0.36 × 25 ＝ {}",
+       "b": [
+        {
+         "a": [
+          "9"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "36 × 25 ＝ 900 → 9.00 → 9。"
+      },
+      {
+       "k": "choice",
+       "id": "c5",
+       "q": "図の か と き の うち、2本の 直線が ｜垂直《すいちょく》なのは どちらですか。",
+       "opts": [
+        "か",
+        "き"
+       ],
+       "a": "ア",
+       "pts": 0,
+       "why": "か は たてと ｜横《よこ》の 直線が 直角（90｜度《ど》）に まじわって いるので ｜垂直《すいちょく》。き は 直角では ありません。",
+       "lab": "アイウ"
+      },
+      {
+       "k": "ink",
+       "id": "csc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "算数　｜文章題《ぶんしょうだい》（1｜段《だん》 上の ｜問題《もんだい》）",
+     "note": "1｜段《だん》 上の ｜問題《もんだい》です。① 何を 先に 出すか ② つぎに 何を するか を ｜式《しき》に 書いてから 計算します。\n｜例《れい》：テープを つなぐ → ｜重《かさ》なりの 数は、本数より 1つ 少ない。",
+     "items": [
+      {
+       "k": "fill",
+       "id": "m1",
+       "tpl": "答え {} kg",
+       "b": [
+        {
+         "a": [
+          "6.6"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "① かんづめ：45 × 12 ＝ 540 → 5.40 → 5.4 kg ② ｜箱《はこ》を たす：5.4 ＋ 1.2 ＝ 6.6 kg。",
+       "q": "1こ 0.45 kg の かんづめ 12こを、1.2 kg の ｜箱《はこ》に 入れました。｜全体《ぜんたい》の ｜重《おも》さは 何 kg ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "0.45 × 12 ＝ 5.4、5.4 ＋ 1.2 ＝ 6.6",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m2",
+       "tpl": "答え {} こ",
+       "b": [
+        {
+         "a": [
+          "20"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "ぼうの 数 ＝ 1 ＋ 3 × こ数。61 － 1 ＝ 60、60 ÷ 3 ＝ 20こ。たしかめ：1 ＋ 3 × 20 ＝ 61。",
+       "q": "ぼうで 正方形を ｜横《よこ》に つなげて ならべます（1こ 4本、2こ 7本、3こ 10本）。ぼうが 61本 あると、正方形は 何こ できますか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "(61 － 1) ÷ 3 ＝ 20",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m3",
+       "tpl": "答え {} m",
+       "b": [
+        {
+         "a": [
+          "19.3"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "① 8本 ぜんぶで 2.5 × 8 ＝ 20 m ② ｜重《かさ》なりは 8 － 1 ＝ 7か｜所《しょ》で 0.1 × 7 ＝ 0.7 m ③ 20 － 0.7 ＝ 19.3 m。（｜植木《うえき》算と 同じく「間の 数」を 考えます）",
+       "q": "長さ 2.5 m の テープを 8本、はしを 0.1 m ずつ ｜重《かさ》ねて 1本に つなぎます。｜全体《ぜんたい》の 長さは 何 m ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "2.5 × 8 ＝ 20、0.1 × 7 ＝ 0.7、20 － 0.7 ＝ 19.3",
+        "pts": 0
+       }
+      },
+      {
+       "k": "fill",
+       "id": "m4",
+       "tpl": "答え {} 円",
+       "b": [
+        {
+         "a": [
+          "13200"
+         ],
+         "w": 6,
+         "t": "num"
+        }
+       ],
+       "pts": 0,
+       "why": "1人分は 250 ＋ 80 ＝ 330円。330 × 40 → 33 × 4 ＝ 132、とった 0は 2つ → 13200円。（250 × 40 ＝ 10000、80 × 40 ＝ 3200、あわせて 13200 でも よい）",
+       "q": "1こ 250円の ケーキと 1本 80円の ジュースを、40人分 買います。｜代金《だいきん》は 何円ですか。",
+       "work": {
+        "label": "｜式《しき》",
+        "model": "(250 ＋ 80) × 40 ＝ 13200",
+        "pts": 0
+       }
+      },
+      {
+       "k": "ink",
+       "id": "msc",
+       "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+       "h": 480,
+       "pts": 0,
+       "scratch": true
+      }
+     ]
+    },
+    {
+     "h": "English　Words",
+     "note": "lenient = not strict ／ stagnant = not moving or flowing (water or air)",
+     "en": true,
+     "items": [
+      {
+       "k": "choice",
+       "id": "v1",
+       "q": "Our teacher is ______ about small mistakes, but she is strict about being kind.",
+       "opts": [
+        "hostile",
+        "weary",
+        "vague",
+        "lenient"
+       ],
+       "a": "D",
+       "pts": 0,
+       "why": "\"lenient\" = not strict.",
+       "en": true
+      },
+      {
+       "k": "choice",
+       "id": "v2",
+       "q": "Mosquitoes lay eggs in ______ water, such as water in old buckets.",
+       "opts": [
+        "stagnant",
+        "fertile",
+        "keen",
+        "modest"
+       ],
+       "a": "A",
+       "pts": 0,
+       "why": "\"stagnant\" = not moving or flowing.",
+       "en": true
+      }
+     ]
+    },
+    {
+     "h": "English　Reading",
+     "note": "Read the whole passage first. Then choose the main idea (what the whole passage is about).",
+     "en": true,
+     "passage": [
+      "In some towns, libraries lend seeds as well as books. People borrow seeds of tomatoes, beans, or flowers and plant them at home. When the plants grow, they save some new seeds and bring them back to the library. In this way, the library never runs out of seeds, and neighbors can share plants that grow well in their area."
+     ],
+     "items": [
+      {
+       "k": "choice",
+       "id": "r1",
+       "q": "What is the main idea of this passage?",
+       "opts": [
+        "Libraries should sell seeds.",
+        "Tomatoes grow only in libraries.",
+        "People should not plant flowers at home.",
+        "Some libraries let people borrow and return seeds, so neighbors can share plants."
+       ],
+       "a": "D",
+       "pts": 0,
+       "why": "The passage explains how seed libraries work: people borrow seeds, grow plants, and bring new seeds back.",
+       "en": true
+      }
+     ]
+    },
+    {
+     "h": "English　Writing",
+     "note": "Write 3 sentences (you may write more). Start each sentence with a capital letter and end it with a period (.). Use small letters in the middle of a sentence. Many things need -s (trees, friends, towns).",
+     "en": true,
+     "items": [
+      {
+       "k": "long",
+       "id": "w1",
+       "q": "Should people repair broken things instead of buying new ones? Write 3 sentences: (1) your opinion (I think …), (2) \"First, …\" (reason 1), (3) \"Also, …\" (reason 2).",
+       "rows": 5,
+       "pts": 0,
+       "sample": "I think people should repair broken things instead of buying new ones. First, repairing things makes less trash, so it is good for the earth. Also, we can save money and learn how things work.",
+       "why": "Check: 3 sentences? Opinion first, then First and Also. Small letters in the middle of a sentence, and -s for many things.",
+       "en": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "test": {
+  "d": "2027-01-02",
+  "min": 30,
+  "sections": [
+   {
+    "h": "一　色のついた ひらがなを、｜漢字《かんじ》で書きなさい。｜送《おく》りがなが いるものは、｜送《おく》りがなも 書きなさい。（｜各《かく》2点）",
+    "note": "今週は「たしかめテスト」です。1年生・2年生で ｜習《なら》った 字から 出ます。",
+    "items": [
+     {
+      "k": "ink",
+      "id": "w1",
+      "q": "大きな【ふね】。",
+      "h": 460,
+      "cls": "s",
+      "model": "船",
+      "pts": 2
+     },
+     {
+      "k": "ink",
+      "id": "w2",
+      "q": "空が【はれる】。",
+      "h": 460,
+      "cls": "s",
+      "model": "晴れる",
+      "pts": 2
+     },
+     {
+      "k": "ink",
+      "id": "w3",
+      "q": "算数を【おしえる】。",
+      "h": 460,
+      "cls": "s",
+      "model": "教える",
+      "pts": 2
+     },
+     {
+      "k": "ink",
+      "id": "w4",
+      "q": "【あたらしい】 ノート。",
+      "h": 460,
+      "cls": "s",
+      "model": "新しい",
+      "pts": 2
+     },
+     {
+      "k": "ink",
+      "id": "w5",
+      "q": "ケーキを【はんぶん】に 切る。",
+      "h": 460,
+      "cls": "s",
+      "model": "半分",
+      "pts": 2
+     },
+     {
+      "k": "ink",
+      "id": "w6",
+      "q": "家に【かえる】。",
+      "h": 460,
+      "cls": "s",
+      "model": "帰る",
+      "pts": 2
+     },
+     {
+      "k": "ink",
+      "id": "w7",
+      "q": "友だちと【はなす】。",
+      "h": 460,
+      "cls": "s",
+      "model": "話す",
+      "pts": 2
+     },
+     {
+      "k": "ink",
+      "id": "w8",
+      "q": "今日は 何【ようび】ですか。",
+      "h": 460,
+      "cls": "s",
+      "model": "曜日",
+      "pts": 2
+     },
+     {
+      "k": "ink",
+      "id": "w9",
+      "q": "【らいねん】の 夏。",
+      "h": 460,
+      "cls": "s",
+      "model": "来年",
+      "pts": 2
+     },
+     {
+      "k": "ink",
+      "id": "w10",
+      "q": "【こうえん】で あそぶ。",
+      "h": 460,
+      "cls": "s",
+      "model": "公園",
+      "pts": 2
+     }
+    ]
+   },
+   {
+    "h": "二　色のついた ｜漢字《かんじ》の読みを、ひらがなで書きなさい。（｜各《かく》1点）",
+    "items": [
+     {
+      "k": "fill",
+      "id": "y1",
+      "tpl": "【理科】　{}",
+      "b": [
+       {
+        "a": [
+         "りか"
+        ],
+        "w": 8
+       }
+      ],
+      "pts": 1
+     },
+     {
+      "k": "fill",
+      "id": "y2",
+      "tpl": "【里山】　{}",
+      "b": [
+       {
+        "a": [
+         "さとやま"
+        ],
+        "w": 8
+       }
+      ],
+      "pts": 1
+     },
+     {
+      "k": "fill",
+      "id": "y3",
+      "tpl": "【図工】　{}",
+      "b": [
+       {
+        "a": [
+         "ずこう"
+        ],
+        "w": 8
+       }
+      ],
+      "pts": 1
+     },
+     {
+      "k": "fill",
+      "id": "y4",
+      "tpl": "【星空】　{}",
+      "b": [
+       {
+        "a": [
+         "ほしぞら"
+        ],
+        "w": 8
+       }
+      ],
+      "pts": 1
+     },
+     {
+      "k": "fill",
+      "id": "y5",
+      "tpl": "【会話】　{}",
+      "b": [
+       {
+        "a": [
+         "かいわ"
+        ],
+        "w": 8
+       }
+      ],
+      "pts": 1
+     }
+    ]
+   },
+   {
+    "h": "三　ことばの｜問題《もんだい》",
+    "passage": [
+     "れんは、来週の はっぴょう会で 歌う ことに なって いました。でも、みんなの 前で 歌うのは はじめてで、夜も ねむれない ほど しんぱいでした。そこで、毎日 学校から 帰ると、妹の 前で 歌の ｜練習《れんしゅう》を しました。妹は いつも 手を たたいて「じょうずだね。」と 言って くれました。はっぴょう会の 日、れんは 少し 足が ふるえましたが、大きな 声で さいごまで 歌いきりました。会場から 大きな はくしゅが おこり、れんは 顔を 上げて にっこり わらいました。"
+    ],
+    "items": [
+     {
+      "k": "choice",
+      "id": "kg1",
+      "q": "「 」の つかい方が 正しいのは どれですか。（1点）",
+      "opts": [
+       "「母が 早く ねなさい。」と 言った。",
+       "母が「早く ねなさい。」と 言った。",
+       "母が 早く「ねなさい。と 言った。」"
+      ],
+      "a": "イ",
+      "pts": 1,
+      "lab": "アイウ"
+     },
+     {
+      "k": "choice",
+      "id": "bm1",
+      "q": "「冬休みの ある 夕方、ぼくは 公園で 友だちと なわとびを した。」――「どこ」は どれですか。（1点）",
+      "opts": [
+       "冬休みの ある 夕方",
+       "公園",
+       "友だち"
+      ],
+      "a": "イ",
+      "pts": 1,
+      "lab": "アイウ"
+     },
+     {
+      "k": "choice",
+      "id": "km1",
+      "q": "｜大事《だいじ》に そだてて いた 花が かれて しまい、（　　）。（1点）",
+      "opts": [
+       "ほっとした",
+       "かなしかった",
+       "うれしかった"
+      ],
+      "a": "イ",
+      "pts": 1,
+      "lab": "アイウ"
+     },
+     {
+      "k": "choice",
+      "id": "tn1",
+      "q": "ねつが 出た。（　　）、学校を 休んだ。（1点）",
+      "opts": [
+       "だから",
+       "しかし",
+       "たとえば"
+      ],
+      "a": "ア",
+      "pts": 1,
+      "lab": "アイウ"
+     },
+     {
+      "k": "choice",
+      "id": "rd1",
+      "q": "上の文で、はっぴょう会の 前の れんは、どんな ｜気持《きも》ちでしたか。（1点）",
+      "opts": [
+       "しんぱいだった",
+       "たいくつだった",
+       "おこって いた"
+      ],
+      "a": "ア",
+      "pts": 1,
+      "lab": "アイウ"
+     },
+     {
+      "k": "long",
+      "id": "rd2",
+      "q": "上の文を 読んで 答えなさい。れんの ｜気持《きも》ちは どのように かわりましたか。「はじめは 〜が、さいごは 〜。」の 形で 書きなさい。（2点）",
+      "rows": 2,
+      "pts": 2,
+      "model": "はじめは しんぱいだったが、さいごは うれしく なった。",
+      "rubric": "はじめの気持ち（しんぱい・ふあん など）1点、さいごの気持ち（うれしい・ほっとした・じしんが出た など）1点"
+     }
+    ]
+   },
+   {
+    "h": "四　計算をしなさい。（｜各《かく》2点）",
+    "items": [
+     {
+      "k": "fill",
+      "id": "c1",
+      "tpl": "2.7 × 4 ＝ {}",
+      "b": [
+       {
+        "a": [
+         "10.8"
+        ],
+        "w": 6,
+        "t": "num"
+       }
+      ],
+      "pts": 2
+     },
+     {
+      "k": "fill",
+      "id": "c2",
+      "tpl": "250 × 40 ＝ {}",
+      "b": [
+       {
+        "a": [
+         "10000"
+        ],
+        "w": 6,
+        "t": "num"
+       }
+      ],
+      "pts": 2
+     },
+     {
+      "k": "fill",
+      "id": "c3",
+      "tpl": "918 ÷ 9 ＝ {}",
+      "b": [
+       {
+        "a": [
+         "102"
+        ],
+        "w": 6,
+        "t": "num"
+       }
+      ],
+      "pts": 2
+     },
+     {
+      "k": "choice",
+      "id": "c4",
+      "q": "下の 図で、直線あと ｜平行《へいこう》な 直線は どれですか。（2点）",
+      "opts": [
+       "直線い",
+       "直線う",
+       "直線え"
+      ],
+      "a": "A",
+      "pts": 2,
+      "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1000\" height=\"460\" viewBox=\"0 0 1000 460\"><rect width=\"1000\" height=\"460\" fill=\"#fff\"/><line x1=\"80.0\" y1=\"90.0\" x2=\"440.0\" y2=\"90.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"230.0\" x2=\"440.0\" y2=\"230.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"620.0\" y1=\"50.0\" x2=\"620.0\" y2=\"410.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"720.0\" y1=\"400.0\" x2=\"940.0\" y2=\"110.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"360.0\" x2=\"430.0\" y2=\"420.0\" stroke=\"#4a6fa5\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"50.0\" y=\"100.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">あ</text><text x=\"50.0\" y=\"240.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">い</text><text x=\"620.0\" y=\"450.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">う</text><text x=\"960.0\" y=\"110.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">え</text><text x=\"60.0\" y=\"375.0\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f3d5c\" font-weight=\"bold\" font-family=\"'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif\">お</text></svg>",
+      "figAlt": "あ・い・う・え・お の 5本の 直線"
+     },
+     {
+      "k": "fill",
+      "id": "c5",
+      "tpl": "たて 6 m、｜横《よこ》 15 m の 長方形の 花だんの ｜面積《めんせき》は {} m²",
+      "b": [
+       {
+        "a": [
+         "90"
+        ],
+        "w": 6,
+        "t": "num"
+       }
+      ],
+      "pts": 2
+     },
+     {
+      "k": "fill",
+      "id": "c6",
+      "tpl": "1こ 0.8 kg の にもつ 6こを、0.5 kg の ｜箱《はこ》に 入れると、｜全体《ぜんたい》の ｜重《おも》さは {} kg",
+      "b": [
+       {
+        "a": [
+         "5.3"
+        ],
+        "w": 6,
+        "t": "num"
+       }
+      ],
+      "pts": 2
+     },
+     {
+      "k": "ink",
+      "id": "sc",
+      "q": "計算スペース（とちゅうの｜式《しき》を書いてよい）",
+      "h": 480,
+      "pts": 0,
+      "scratch": true
+     }
+    ]
+   },
+   {
+    "h": "五　English (6 points)",
+    "en": true,
+    "items": [
+     {
+      "k": "choice",
+      "id": "v1",
+      "q": "(1 point) The mountain was so ______ that it took three days to climb it.",
+      "opts": [
+       "negligible",
+       "immense",
+       "vague",
+       "lenient"
+      ],
+      "a": "B",
+      "pts": 1,
+      "en": true
+     },
+     {
+      "k": "choice",
+      "id": "v2",
+      "q": "(1 point) The water in the lake has ______ because it has not rained for months.",
+      "opts": [
+       "dwindled",
+       "flourished",
+       "pondered",
+       "prospered"
+      ],
+      "a": "A",
+      "pts": 1,
+      "en": true
+     },
+     {
+      "k": "long",
+      "id": "e1",
+      "q": "(4 points) Is it better to play outside or inside on weekends? Write 3 sentences or more: (1) your opinion, (2) \"First, …\" (reason 1), (3) \"Also, …\" (reason 2).",
+      "rows": 6,
+      "pts": 4,
+      "sample": "I think it is better to play outside on weekends. First, we can run around and make our bodies strong. Also, we can enjoy fresh air and play with many friends in the park.",
+      "rubric": "3文以上書けている 1点、意見と理由2つ（First/Also）がそろっている 2点、英文が正確で意味が通る（つづり・複数のものは -s・文の終わりのピリオド・文の途中は小文字）1点",
+      "en": true
+     }
+    ]
+   }
+  ]
+ }
+}
